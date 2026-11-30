@@ -1107,6 +1107,7 @@
         <div class="brand-info">
           <div class="brand-title-row">
             <span class="brand-title">PROGRESSIVE LIFT OS</span>
+            <span id="todayDatePill" class="api-pill ready">NOV 30</span>
             <span id="apiStatusPill" class="api-pill">AI KEY NEEDED</span>
             <span id="cloudStatusPill" class="api-pill cloud" onclick="syncWithGist(true)" title="Tap to sync across phone & desktop">☁️ LOCAL ONLY</span>
           </div>
@@ -1162,8 +1163,8 @@
       <div class="card">
         <div class="section-head">
           <div>
-            <h2 class="section-title" id="dayTitle">Friday — Lower (Posterior Chain, Unilateral & Core)</h2>
-            <p class="section-sub" id="dayFocus">Tap 🎙️ to dictate or type exercise feedback • Tap "✅ Finish & Save to Diary" after your session</p>
+            <h2 class="section-title" id="dayTitle">Monday — Push (Chest, Shoulders, Triceps)</h2>
+            <p class="section-sub" id="dayFocus">Auto-refreshes daily • Tap "✅ Finish & Save to Diary" after your session</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-primary" onclick="archiveSession()">✅ Finish & Save to Diary</button>
@@ -1171,10 +1172,10 @@
           </div>
         </div>
 
-        <div class="field-label">Warm-Up & Prehab (Rotator Cuff / Mobility)</div>
+        <div class="field-label">Today's Warm-Up & Prehab (Resets Daily)</div>
         <div class="check-grid" id="warmupList"></div>
 
-        <div class="field-label" style="margin-top:12px;">Cooldown & Recovery</div>
+        <div class="field-label" style="margin-top:12px;">Today's Cooldown & Recovery (Resets Daily)</div>
         <div class="check-grid" id="cooldownList"></div>
       </div>
 
@@ -1259,7 +1260,7 @@
 
       <div class="card">
         <div class="section-head">
-          <h3 class="section-title">Today's Logged Meals</h3>
+          <h3 class="section-title" id="mealsListTitle">Today's Logged Meals</h3>
           <button class="btn btn-danger" onclick="clearTodayMeals()">Clear Today</button>
         </div>
         <div id="mealsList"></div>
@@ -1413,7 +1414,7 @@
           <input id="diaryVideoLink" class="text-input" placeholder="Optional Google Photos / Drive form-check video URL" />
         </div>
 
-        <textarea id="diaryNote" class="textarea" style="min-height:72px;" placeholder="Speak or write today's story (e.g., Day 14 — Bench felt smooth at 20kg, hit 10k steps)..."></textarea>
+        <textarea id="diaryNote" class="textarea" style="min-height:72px;" placeholder="Speak or write today's story..."></textarea>
         <div class="btn-row">
           <button type="button" id="micDiaryBtn" class="btn btn-mic" onclick="toggleDictation('diaryNote', 'micDiaryBtn', 'diaryVoiceStatus')">🎙️ Dictate Diary (Voice)</button>
           <button type="button" class="btn btn-primary" onclick="saveDiaryEntry()">+ Add Reflection to Diary</button>
@@ -1486,8 +1487,39 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'progressive_lift_os_v12';
+    const STORAGE_KEY = 'progressive_lift_os_v14';
     const CLOUD_CFG_KEY = 'progressive_lift_cloud_cfg_v1';
+
+    /* LOCAL TIMEZONE DATE HELPERS (IST-accurate midnight rollover) */
+    function formatLocalIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function dateOffsetKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return formatLocalIso(d);
+    }
+
+    function todayKey() {
+      return dateOffsetKey(0);
+    }
+
+    function todayProgramDay() {
+      const idx = new Date().getDay();
+      const map = ['mon', 'mon', 'tue', 'wed', 'thu', 'fri', 'mon'];
+      return map[idx];
+    }
+
+    function shortDateLabel(iso) {
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
 
     const IDEAL_BLUEPRINTS = [
       {
@@ -1497,7 +1529,7 @@
         protein: 189,
         steps: 10000,
         meals: [
-          { slot: '1. Pre-Workout (Morning Fasted Fuel)', item: 'Black Coffee (No Sugar) + 1 Medium Banana', kcal: 110, p: 1, c: 27, f: 0 },
+          { slot: '1. Pre-Workout (Morning Fuel)', item: 'Black Coffee (No Sugar) + 1 Medium Banana + Pinch of Salt', kcal: 110, p: 1, c: 27, f: 0 },
           { slot: '2. Post-Workout Breakfast', item: '1 Scoop Nakpro Whey (Water) + 4 Whole Boiled Eggs', kcal: 430, p: 49, c: 5, f: 22 },
           { slot: '3. Lunch (Home / Cook)', item: '3 Phulka Roti + 150g Dal/Sabzi + 150g Curd + Cucumber/Carrots', kcal: 560, p: 23, c: 92, f: 11 },
           { slot: '4. Evening Protein Anchor', item: '250g Raw Chicken Breast (Air-Fried / Pan-Seared, 1 tsp Oil)', kcal: 455, p: 75, c: 0, f: 14 },
@@ -1560,7 +1592,7 @@
     const PROGRAM = {
       mon: {
         title: 'Monday — Push (Chest, Shoulders, Triceps)',
-        focus: 'Tap 🎙️ to dictate or type exercise feedback • Tap "✅ Finish & Save to Diary" after your session',
+        focus: 'Auto-refreshes daily • Tap "✅ Finish & Save to Diary" after your session',
         warmups: [
           { id: 'mon_w1', text: 'Band/Cable External Rotations (2×15)' },
           { id: 'mon_w2', text: 'Scapular Wall Slides & Arm Circles (2 mins)' },
@@ -1614,7 +1646,7 @@
             slotId: 'mon_ex5', pattern: 'Tricep Lateral Head', minReps: 12, maxReps: 15, rest: '90s',
             note: 'Lock elbows tight at sides',
             options: [
-              { id: 'mon_ex5', name: 'Cable Tricep Pushdowns (Straight/V-Bar)', defaultWt: 30 },
+              { id: 'mon_ex5', name: 'Cable Tricep Pushdowns (Straight/V-Bar)', defaultWt: 45 },
               { id: 'mon_ex5_alt1', name: 'Cable Rope Tricep Pushdowns', defaultWt: 25 },
               { id: 'mon_ex5_alt2', name: 'Assisted Tricep Dips', defaultWt: 25 }
             ]
@@ -1623,7 +1655,7 @@
             slotId: 'mon_ex6', pattern: 'Tricep Long Head Stretch', minReps: 12, maxReps: 15, rest: '90s',
             note: 'Full stretch behind head',
             options: [
-              { id: 'mon_ex6', name: 'Overhead Cable Tricep Extension', defaultWt: 37.5 },
+              { id: 'mon_ex6', name: 'Overhead Cable Tricep Extension', defaultWt: 40 },
               { id: 'mon_ex6_alt1', name: 'Seated Overhead DB Extension (Two-Hand)', defaultWt: 17.5 },
               { id: 'mon_ex6_alt2', name: 'EZ-Bar Skullcrushers', defaultWt: 15 }
             ]
@@ -1632,7 +1664,7 @@
       },
       tue: {
         title: 'Tuesday — Pull (Back, Rear Delts, Biceps)',
-        focus: 'Tap 🎙️ to dictate or type exercise feedback • Tap "✅ Finish & Save to Diary" after your session',
+        focus: 'Auto-refreshes daily • Tap "✅ Finish & Save to Diary" after your session',
         warmups: [
           { id: 'tue_w1', text: 'Dead Hang Scapular Pulls (2×10)' },
           { id: 'tue_w2', text: 'Band Pull-Aparts (2×15)' },
@@ -1701,7 +1733,7 @@
       },
       wed: {
         title: 'Wednesday — Legs & Core (Quads, Hamstrings, Calves)',
-        focus: 'Tap 🎙️ to dictate or type exercise feedback • Tap "✅ Finish & Save to Diary" after your session',
+        focus: 'Auto-refreshes daily • Tap "✅ Finish & Save to Diary" after your session',
         warmups: [
           { id: 'wed_w1', text: '90/90 Hip Switches & Pelvic Tilts (2 mins)' },
           { id: 'wed_w2', text: 'Bodyweight Deep Squat Hold (2×20s)' },
@@ -1760,7 +1792,7 @@
       },
       thu: {
         title: 'Thursday — Upper (Strength & Pull-Up Volume)',
-        focus: 'Tap 🎙️ to dictate or type exercise feedback • Tap "✅ Finish & Save to Diary" after your session',
+        focus: 'Auto-refreshes daily • Tap "✅ Finish & Save to Diary" after your session',
         warmups: [
           { id: 'thu_w1', text: 'Cable External Rotations (2×15)' },
           { id: 'thu_w2', text: 'Scapular Pull-Ups (2×8)' }
@@ -1819,7 +1851,7 @@
       },
       fri: {
         title: 'Friday — Lower (Posterior Chain, Unilateral & Core)',
-        focus: 'Tap 🎙️ to dictate or type exercise feedback • Tap "✅ Finish & Save to Diary" after your session',
+        focus: 'Auto-refreshes daily • Tap "✅ Finish & Save to Diary" after your session',
         warmups: [
           { id: 'fri_w1', text: 'Pelvic Tilts & Hip Circles (2 mins)' },
           { id: 'fri_w2', text: 'Bodyweight Walking Lunges (2×10/leg)' }
@@ -1884,14 +1916,15 @@
       { id: 4, title: 'Stage 4: Strict Unassisted', desc: '1–3 → 8 → 15 → 30 strict pull-ups (Feb 28, 2028 target)' }
     ];
 
-    /* Pre-seeded with your Nov 27, 2026 JSON backup */
+    /* Pre-seeded with your Nov 30, 2026 complete week + today's Monday Push session */
     const SEED_STATE = {
-      updatedAt: 1795798814923,
+      updatedAt: 1796013976866,
+      lastActiveDate: '2026-11-30',
       apiKey: '',
       model: 'gemini-3.5-flash-lite',
       targets: { kcal: 2300, protein: 185, goalWeight: 82.5 },
       mainTab: 'workout',
-      activeDay: 'fri',
+      activeDay: 'mon',
       pullupStage: 4,
       fatBonus: 0,
       selectedBlueprintId: 'bp_chicken_home',
@@ -1900,7 +1933,8 @@
         { date: '2026-11-26', label: 'Nov 26', kg: 88.1 }
       ],
       stepsByDate: {
-        '2026-11-25': 13215
+        '2026-11-25': 13215,
+        '2026-11-27': 18797
       },
       mealsByDate: {
         '2026-11-24': [
@@ -1933,6 +1967,24 @@
           { id: 1795764731923, name: 'Chapati, Egg Curry, Dal, and Cucumber', kcal: 550, protein: 24, carbs: 65, fat: 21 },
           { id: 1795776867108, name: 'Milk Bread with Peanut Butter', kcal: 310, protein: 11, carbs: 42, fat: 12 },
           { id: 1795789357843, name: 'Rice with Dal and Egg Curry', kcal: 620, protein: 24, carbs: 78, fat: 23 }
+        ],
+        '2026-11-28': [
+          { id: 1795840509084, name: 'Peanut Butter with Whole Wheat Milk Bread', kcal: 340, protein: 13, carbs: 38, fat: 15 },
+          { id: 1795841690460, name: 'Indian Tea with Milk and Sugar', kcal: 120, protein: 3, carbs: 18, fat: 4 },
+          { id: 1795851388732, name: 'Roti with French beans stir-fry, boiled eggs, dal, and onion', kcal: 620, protein: 30, carbs: 78, fat: 20 },
+          { id: 1795860683597, name: 'Healthy Master Palak Chips Masala', kcal: 140, protein: 2, carbs: 18, fat: 7 },
+          { id: 1795861662932, name: 'Beetroot and Ragi Chips Snack', kcal: 330, protein: 5, carbs: 42, fat: 16 },
+          { id: 1795874592056, name: 'Beetroot Palak Chips & Filter Coffee', kcal: 210, protein: 4, carbs: 24, fat: 11 },
+          { id: 1795878400544, name: 'Tandoori chicken, chole, roti, dal, and salad', kcal: 780, protein: 65, carbs: 52, fat: 36 },
+          { id: 1795888649972, name: 'Death by Chocolate Waffle', kcal: 550, protein: 8, carbs: 65, fat: 28 }
+        ],
+        '2026-11-29': [
+          { id: 1795932697853, name: 'Upma with coconut chutney and sambar', kcal: 485, protein: 14, carbs: 72, fat: 16 },
+          { id: 1795933289663, name: 'Masala Chai', kcal: 90, protein: 3, carbs: 12, fat: 3 },
+          { id: 1795943191025, name: 'Chicken Biryani with Gravy and Raita', kcal: 780, protein: 38, carbs: 82, fat: 32 },
+          { id: 1795966747675, name: 'Indian Tea (Chai with Milk and Sugar)', kcal: 90, protein: 2, carbs: 13, fat: 3 },
+          { id: 1795966758119, name: 'Chicken Egg Fried Rice', kcal: 620, protein: 32, carbs: 68, fat: 24 },
+          { id: 1795966762610, name: 'Pepsi', kcal: 150, protein: 0, carbs: 41, fat: 0 }
         ]
       },
       diaryLog: [
@@ -1961,7 +2013,19 @@
           videoUrl: ''
         }
       ],
-      workoutArchiveLog: [],
+      workoutArchiveLog: [
+        {
+          id: 1795790000001,
+          date: '2026-11-27',
+          dayTitle: 'Friday — Lower (Posterior Chain, Unilateral & Core)',
+          exercises: [
+            { name: 'Dumbbell RDL (Per Hand)', weight: 20, reps: '15/15/15', feel: 'Smooth', note: 'Went smooth but I was in doubt if I am bending my knee too much or should I go deep?', progressed: true },
+            { name: 'Hack Squat / Front Squat (Per Side)', weight: 20, reps: '12/12/12', feel: 'Smooth', note: 'It was tiring and I think this machine does not allow you to go deep like ground touch', progressed: true },
+            { name: 'Bulgarian Split Squat / Walking Lunge', weight: 20, reps: '12/12/9', feel: 'Grind', note: "Today it was difficult to hit Bulgarian squats—struggled to finish and last set was only 9 reps", progressed: false },
+            { name: 'Leg extension', weight: 40, reps: '15/15/15', feel: 'Hard', note: 'It took me out—last reps were half reps', progressed: false }
+          ]
+        }
+      ],
       selectedOptionBySlot: {
         wed_ex5: 'wed_custom_1795579816694',
         fri_ex1: 'fri_ex1_alt1',
@@ -1977,21 +2041,14 @@
           }
         ]
       },
-      checks: {
-        mon_w1: true, mon_w2: true, mon_w3: true, mon_w4: true,
-        mon_c1: true, mon_c2: true, mon_c3: true, mon_c4: true,
-        tue_w1: true, tue_w2: true, tue_w3: true, tue_c1: true, tue_c2: true,
-        wed_w1: true, wed_w2: true, wed_w3: true, wed_c1: true, wed_c2: true,
-        thu_w1: true, thu_w2: true, thu_c1: true, thu_c2: true,
-        fri_w1: true, fri_w2: true
-      },
+      checksByDate: {},
       lifts: {
-        mon_ex1: { weight: 20, reps: ['12', '10', '8'], feel: 'smooth', note: '', history: [] },
-        mon_ex2: { weight: 15, reps: ['12', '11', '8'], feel: 'smooth', note: '', history: [] },
-        mon_ex3: { weight: 20, reps: ['20', '15', '15'], feel: 'smooth', note: '', history: [] },
-        mon_ex4: { weight: 7.5, reps: ['15', '12', '10'], feel: 'smooth', note: '', history: [] },
-        mon_ex5: { weight: 30, reps: ['20', '15', '12'], feel: 'smooth', note: '', history: [] },
-        mon_ex6: { weight: 37.5, reps: ['15', '15', '15'], feel: 'smooth', note: '', history: [] },
+        mon_ex1: { weight: 20, reps: ['12', '12', '10'], feel: 'grind', note: 'It was not that easy for 2nd and 3rd—I had to take rest and finish it (8 reps and then rest of the reps)', history: [] },
+        mon_ex2: { weight: 15, reps: ['12', '12', '10'], feel: 'grind', note: 'Again took break for 30 secs for 2nd and finished the set', history: [] },
+        mon_ex3: { weight: 20, reps: ['11', '12', '10'], feel: 'grind', note: 'It was difficult today compared to last week', history: [] },
+        mon_ex4: { weight: 7.5, reps: ['12', '12', '12'], feel: 'hard', note: 'It was not smooth compared to last time', history: [] },
+        mon_ex5: { weight: 45, reps: ['25', '15', '12'], feel: 'hard', note: '', history: [] },
+        mon_ex6: { weight: 40, reps: ['20', '15', '13'], feel: 'smooth', note: '', history: [] },
         tue_ex1: { weight: 45, reps: ['5', '10', '8'], feel: 'smooth', note: '', history: [] },
         tue_ex2: { weight: 15, reps: ['15', '15', '15'], feel: 'smooth', note: '', history: [] },
         tue_ex3: { weight: 35, reps: ['12', '10', '12'], feel: 'smooth', note: '', history: [] },
@@ -2010,31 +2067,14 @@
         thu_ex4: { weight: 15, reps: ['12', '12', '12'], feel: 'smooth', note: '', history: [] },
         thu_ex5: { weight: 25, reps: ['12', '12', '12'], feel: 'smooth', note: '', history: [] },
         fri_ex1: { weight: 25, reps: ['', '', ''], feel: 'smooth', note: '', history: [] },
-        fri_ex1_alt1: { weight: 20, reps: ['15', '15', '15'], feel: 'smooth', note: 'Went smooth but I was in doubt if I am bending my knee too much or should I go deep?', history: [] },
-        fri_ex2: { weight: 20, reps: ['12', '12', '12'], feel: 'smooth', note: 'It was tiring and I think this machine does not allow you to go deep like ground touch', history: [] },
-        fri_ex3: { weight: 20, reps: ['12', '12', '9'], feel: 'grind', note: "I don't know why but today it was difficult to hit the Bulgarian squats—I was struggling to finish the set and last set was only 9 reps", history: [] },
+        fri_ex1_alt1: { weight: 22.5, reps: ['', '', ''], feel: 'smooth', note: '', history: [{ date: '2026-11-27', weight: 20, reps: ['15', '15', '15'], feel: 'smooth', note: 'Went smooth but I was in doubt if I am bending my knee too much or should I go deep?' }] },
+        fri_ex2: { weight: 22.5, reps: ['', '', ''], feel: 'smooth', note: '', history: [{ date: '2026-11-27', weight: 20, reps: ['12', '12', '12'], feel: 'smooth', note: 'It was tiring and I think this machine does not allow you to go deep like ground touch' }] },
+        fri_ex3: { weight: 20, reps: ['', '', ''], feel: 'grind', note: '', history: [{ date: '2026-11-27', weight: 20, reps: ['12', '12', '9'], feel: 'grind', note: "Today it was difficult to hit Bulgarian squats—struggled to finish and last set was only 9 reps" }] },
         fri_ex4: { weight: 5, reps: ['', '', ''], feel: 'smooth', note: '', history: [] },
-        fri_ex4_cust_1795752648269: { weight: 40, reps: ['15', '15', '15'], feel: 'hard', note: 'It took me out—it was not that difficult, last reps were half reps', history: [] },
+        fri_ex4_cust_1795752648269: { weight: 40, reps: ['', '', ''], feel: 'hard', note: '', history: [{ date: '2026-11-27', weight: 40, reps: ['15', '15', '15'], feel: 'hard', note: 'It took me out—last reps were half reps' }] },
         fri_ex5: { weight: 60, reps: ['', '', ''], feel: 'smooth', note: '', history: [] }
       }
     };
-
-    function dateOffsetKey(offsetDays = 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      return d.toISOString().slice(0, 10);
-    }
-
-    function todayKey() {
-      return dateOffsetKey(0);
-    }
-
-    function shortDateLabel(iso) {
-      const parts = iso.split('-');
-      if (parts.length !== 3) return iso;
-      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
 
     function getCloudCfg() {
       try {
@@ -2087,9 +2127,16 @@
         mergedCustomSlots[slotId] = combined;
       });
 
+      // Prefer newer state's lifts when incoming has higher updatedAt
+      const incomingIsNewer = (incoming.updatedAt || 0) >= (base.updatedAt || 0);
+      const mergedLifts = incomingIsNewer
+        ? { ...(base.lifts || {}), ...(incoming.lifts || {}) }
+        : { ...(incoming.lifts || {}), ...(base.lifts || {}) };
+
       return {
         ...base,
         ...incoming,
+        updatedAt: Math.max(base.updatedAt || 0, incoming.updatedAt || 0),
         apiKey: incoming.apiKey || base.apiKey || '',
         targets: { ...base.targets, ...(incoming.targets || {}) },
         weightsLog: mergedWeights,
@@ -2099,25 +2146,18 @@
         workoutArchiveLog: mergedArchive,
         selectedOptionBySlot: { ...(base.selectedOptionBySlot || {}), ...(incoming.selectedOptionBySlot || {}) },
         customOptionsBySlot: mergedCustomSlots,
-        checks: { ...(base.checks || {}), ...(incoming.checks || {}) },
-        lifts: { ...(base.lifts || {}), ...(incoming.lifts || {}) }
+        checksByDate: { ...(base.checksByDate || {}), ...(incoming.checksByDate || {}) },
+        lifts: mergedLifts
       };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('progressive_lift_os_v13')
+          || localStorage.getItem('progressive_lift_os_v12')
           || localStorage.getItem('progressive_lift_os_v11')
-          || localStorage.getItem('progressive_lift_os_v10')
-          || localStorage.getItem('progressive_lift_os_v9')
-          || localStorage.getItem('progressive_lift_os_v8')
-          || localStorage.getItem('progressive_lift_os_v7')
-          || localStorage.getItem('progressive_lift_os_v6')
-          || localStorage.getItem('progressive_lift_os_v5')
-          || localStorage.getItem('progressive_lift_os_v4')
-          || localStorage.getItem('progressive_lift_os_v3')
-          || localStorage.getItem('progressive_lift_os_v2')
-          || localStorage.getItem('progressive_lift_os_v1');
+          || localStorage.getItem('progressive_lift_os_v10');
         const seedCopy = JSON.parse(JSON.stringify(SEED_STATE));
         if (!raw) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(seedCopy));
@@ -2135,6 +2175,107 @@
     let state = loadState();
     let openDrawerSlotId = null;
     let syncTimer = null;
+
+    function getSlotOptions(slot) {
+      const custom = state.customOptionsBySlot[slot.slotId] || [];
+      return [...slot.options, ...custom];
+    }
+
+    function getActiveOption(slot) {
+      const opts = getSlotOptions(slot);
+      const selectedId = state.selectedOptionBySlot[slot.slotId] || slot.slotId;
+      return opts.find(o => o.id === selectedId) || opts[0];
+    }
+
+    function getProgressionStatus(slot, lift) {
+      if (!lift || !lift.reps || lift.reps.length === 0) return 'build';
+      const hitTopReps = lift.reps.every(r => r !== '' && Number(r) >= slot.maxReps);
+      const feel = lift.feel || 'smooth';
+      if (hitTopReps && feel === 'smooth') return 'ready';
+      if (hitTopReps && feel !== 'smooth') return 'hold';
+      return 'build';
+    }
+
+    /* AUTOMATIC DAILY ROLLOVER: Archives previous day's unsaved sets & resets UI for today */
+    function checkDailyRollover(isLiveTick = false) {
+      const today = todayKey();
+      const pill = document.getElementById('todayDatePill');
+      if (pill) pill.textContent = shortDateLabel(today).toUpperCase();
+
+      if (state.lastActiveDate && state.lastActiveDate !== today) {
+        const prevDate = state.lastActiveDate;
+        const prevDayKey = state.activeDay || 'fri';
+        const prevProgram = PROGRAM[prevDayKey];
+
+        if (prevProgram) {
+          const unsavedExercises = [];
+          prevProgram.slots.forEach(slot => {
+            const activeOpt = getActiveOption(slot);
+            const lift = state.lifts[activeOpt.id];
+            if (lift && lift.reps && lift.reps.some(r => r !== '')) {
+              const status = getProgressionStatus(slot, lift);
+              const repsStr = lift.reps.filter(r => r !== '').join('/');
+              const feelLabel = lift.feel === 'smooth' ? 'Smooth' : (lift.feel === 'hard' ? 'Hard' : 'Grind');
+              unsavedExercises.push({
+                name: activeOpt.name,
+                weight: lift.weight,
+                reps: repsStr,
+                feel: feelLabel,
+                note: lift.note || '',
+                progressed: status === 'ready'
+              });
+              lift.history = lift.history || [];
+              lift.history.push({
+                date: prevDate,
+                weight: lift.weight,
+                reps: [...lift.reps],
+                feel: lift.feel || 'smooth',
+                note: lift.note || ''
+              });
+              if (status === 'ready') {
+                lift.weight = Math.round((Number(lift.weight) + 2.5) * 10) / 10;
+              }
+              lift.reps = lift.reps.map(() => '');
+              lift.note = '';
+            }
+          });
+
+          if (unsavedExercises.length > 0) {
+            if (!state.workoutArchiveLog) state.workoutArchiveLog = [];
+            state.workoutArchiveLog.unshift({
+              id: Date.now(),
+              date: prevDate,
+              dayTitle: prevProgram.title,
+              exercises: unsavedExercises
+            });
+          }
+        }
+
+        state.activeDay = todayProgramDay();
+        state.lastActiveDate = today;
+
+        const wDate = document.getElementById('weightDateInput');
+        const sDate = document.getElementById('stepsDateInput');
+        const dDate = document.getElementById('diaryDateInput');
+        if (wDate) wDate.value = today;
+        if (sDate) sDate.value = today;
+        if (dDate) dDate.value = today;
+
+        saveState();
+
+        if (isLiveTick) {
+          switchDay(state.activeDay);
+          renderIdealBlueprint();
+          renderMeals();
+          renderRecomp();
+          renderJourneyTimeline();
+        }
+      } else if (!state.lastActiveDate) {
+        state.lastActiveDate = today;
+        state.activeDay = todayProgramDay();
+        saveState(true);
+      }
+    }
 
     function saveState(skipCloud = false) {
       state.updatedAt = Date.now();
@@ -2290,11 +2431,8 @@
         if (fileObj && fileObj.content) {
           const remote = JSON.parse(fileObj.content);
           if (remote && typeof remote === 'object' && Object.keys(remote).length > 0) {
-            if ((remote.updatedAt || 0) >= (state.updatedAt || 0)) {
-              state = deepMergeBackup(state, remote);
-            } else {
-              state = deepMergeBackup(remote, state);
-            }
+            state = deepMergeBackup(state, remote);
+            checkDailyRollover(false);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             updateSummaryBar();
             renderWorkoutDay();
@@ -2331,6 +2469,10 @@
     }
 
     function updateSummaryBar() {
+      const today = todayKey();
+      const datePill = document.getElementById('todayDatePill');
+      if (datePill) datePill.textContent = shortDateLabel(today).toUpperCase();
+
       const pill = document.getElementById('apiStatusPill');
       if (state.apiKey && state.apiKey.trim().length > 10) {
         pill.textContent = 'AI READY';
@@ -2345,7 +2487,7 @@
       document.getElementById('statWeight').textContent = `${wStats.avg.toFixed(1)} kg`;
       document.getElementById('statWeightSub').textContent = `Start: ${wStats.start} kg (${lostSoFar >= 0 ? '-' + lostSoFar : '+' + Math.abs(lostSoFar)}) • Goal: ${state.targets.goalWeight}`;
 
-      const meals = state.mealsByDate[todayKey()] || [];
+      const meals = state.mealsByDate[today] || [];
       const totKcal = Math.round(meals.reduce((s, m) => s + Number(m.kcal || 0), 0));
       const totProt = Math.round(meals.reduce((s, m) => s + Number(m.protein || 0), 0));
       document.getElementById('statKcal').textContent = `${totKcal} / ${state.targets.kcal}`;
@@ -2354,7 +2496,7 @@
       document.getElementById('statProtSub').textContent = `${Math.max(0, state.targets.protein - totProt)}g needed`;
 
       document.getElementById('statStage').textContent = `Stage ${state.pullupStage}`;
-      const steps = state.stepsByDate[todayKey()] || 0;
+      const steps = state.stepsByDate[today] || 0;
       document.getElementById('statSteps').textContent = `Steps: ${steps.toLocaleString()} / 10k`;
     }
 
@@ -2390,42 +2532,30 @@
       saveState();
     }
 
-    function getSlotOptions(slot) {
-      const custom = state.customOptionsBySlot[slot.slotId] || [];
-      return [...slot.options, ...custom];
-    }
-
-    function getActiveOption(slot) {
-      const opts = getSlotOptions(slot);
-      const selectedId = state.selectedOptionBySlot[slot.slotId] || slot.slotId;
-      return opts.find(o => o.id === selectedId) || opts[0];
-    }
-
-    function getProgressionStatus(slot, lift) {
-      if (!lift || !lift.reps || lift.reps.length === 0) return 'build';
-      const hitTopReps = lift.reps.every(r => r !== '' && Number(r) >= slot.maxReps);
-      const feel = lift.feel || 'smooth';
-      if (hitTopReps && feel === 'smooth') return 'ready';
-      if (hitTopReps && feel !== 'smooth') return 'hold';
-      return 'build';
+    function getTodayChecks() {
+      const today = todayKey();
+      if (!state.checksByDate) state.checksByDate = {};
+      if (!state.checksByDate[today]) state.checksByDate[today] = {};
+      return state.checksByDate[today];
     }
 
     function renderWorkoutDay() {
       const day = state.activeDay;
       const info = PROGRAM[day];
+      const todayChecks = getTodayChecks();
       document.getElementById('dayTitle').textContent = info.title;
       document.getElementById('dayFocus').textContent = info.focus;
 
       document.getElementById('warmupList').innerHTML = info.warmups.map(w => `
         <label class="check-item">
-          <input type="checkbox" ${state.checks[w.id] ? 'checked' : ''} onchange="toggleCheck('${w.id}', this.checked)" />
+          <input type="checkbox" ${todayChecks[w.id] ? 'checked' : ''} onchange="toggleCheck('${w.id}', this.checked)" />
           <span>${w.text}</span>
         </label>
       `).join('');
 
       document.getElementById('cooldownList').innerHTML = info.cooldowns.map(c => `
         <label class="check-item">
-          <input type="checkbox" ${state.checks[c.id] ? 'checked' : ''} onchange="toggleCheck('${c.id}', this.checked)" />
+          <input type="checkbox" ${todayChecks[c.id] ? 'checked' : ''} onchange="toggleCheck('${c.id}', this.checked)" />
           <span>${c.text}</span>
         </label>
       `).join('');
@@ -2688,7 +2818,8 @@
     }
 
     function toggleCheck(id, val) {
-      state.checks[id] = val;
+      const todayChecks = getTodayChecks();
+      todayChecks[id] = val;
       saveState();
     }
 
@@ -2917,10 +3048,14 @@
     }
 
     function renderMeals() {
-      const meals = state.mealsByDate[todayKey()] || [];
+      const today = todayKey();
+      const titleEl = document.getElementById('mealsListTitle');
+      if (titleEl) titleEl.textContent = `Today's Logged Meals (${shortDateLabel(today)})`;
+
+      const meals = state.mealsByDate[today] || [];
       const list = document.getElementById('mealsList');
       if (!meals.length) {
-        list.innerHTML = '<div style="font-size:12px; color:var(--muted);">No meals logged yet today.</div>';
+        list.innerHTML = `<div style="font-size:12px; color:var(--muted);">No meals logged yet for ${shortDateLabel(today)}. Fresh day ready!</div>`;
         return;
       }
       list.innerHTML = meals.map(m => `
@@ -3557,6 +3692,7 @@
         try {
           const data = JSON.parse(reader.result);
           state = deepMergeBackup(state, data);
+          checkDailyRollover(false);
           saveState();
           renderWorkoutDay();
           renderIdealBlueprint();
@@ -3572,14 +3708,20 @@
       reader.readAsText(file);
     }
 
-    /* BOOT */
+    /* BOOT + LIVE MIDNIGHT / VISIBILITY REFRESH */
+    checkDailyRollover(false);
     initBlueprints();
     initFoodDb();
     initDatePickers();
     updateSummaryBar();
-    switchDay(state.activeDay || 'fri');
+    switchDay(state.activeDay || todayProgramDay());
     switchMainTab(state.mainTab || 'workout');
     syncWithGist(false);
+
+    setInterval(() => checkDailyRollover(true), 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkDailyRollover(true);
+    });
   </script>
 </body>
 </html>
