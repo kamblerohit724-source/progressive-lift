@@ -39,29 +39,18 @@
 
     .app-shell { width: 100%; max-width: 1060px; margin: 0 auto; padding: 12px 12px 84px; }
 
-    /* Milestone Celebration Banner */
     .milestone-banner {
       background: linear-gradient(135deg, rgba(200, 255, 0, 0.16), rgba(56, 189, 248, 0.16));
-      border: 1.5px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 11px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 11px 14px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .ms-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
     .ms-pill {
       font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
       background: rgba(200, 255, 0, 0.15); border: 1px solid var(--accent); color: var(--accent);
     }
-    .ms-pill.locked {
-      background: var(--surface-2); border-color: var(--border-strong); color: var(--muted); opacity: 0.7;
-    }
+    .ms-pill.locked { background: var(--surface-2); border-color: var(--border-strong); color: var(--muted); opacity: 0.7; }
 
-    /* Header */
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; background: var(--surface); border: 1.5px solid var(--border);
@@ -86,19 +75,13 @@
       border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
-    /* Summary Grid */
-    .summary-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;
-    }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     @media (max-width: 820px) { .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .stat-card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 12px;
-    }
+    .stat-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 12px; }
     .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
     .stat-val { font-size: 21px; font-weight: 800; color: var(--accent); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
     .stat-sub { font-size: 11px; color: var(--muted); }
 
-    /* Main Tabs */
     .main-tabs {
       display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
       background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
@@ -118,10 +101,7 @@
     }
     .main-tab.active { background: var(--accent); color: var(--accent-text); }
 
-    /* Split & Day Selector */
-    .split-bar {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px;
-    }
+    .split-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
     .split-btn {
       border: 1.5px solid var(--border-strong); background: var(--surface-2); color: var(--muted);
       border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center;
@@ -138,14 +118,8 @@
     }
     .day-tab.active { background: var(--accent); color: var(--accent-text); }
 
-    /* Cards & Controls */
-    .card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
-      padding: 14px; margin-bottom: 12px;
-    }
-    .section-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
-    }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .section-title { font-size: 16px; font-weight: 800; margin: 0; }
     .section-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -165,10 +139,7 @@
     }
     .chip-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(200, 255, 0, 0.12); }
 
-    /* Readiness & Back-Ache Box */
-    .readiness-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px;
-    }
+    .readiness-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
     @media (max-width: 680px) { .readiness-grid { grid-template-columns: 1fr; } }
 
     .back-alert {
@@ -176,7 +147,6 @@
       padding: 10px 12px; font-size: 12px; color: #fde68a; margin-top: 8px;
     }
 
-    /* Checklist */
     .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 640px) { .check-grid { grid-template-columns: 1fr; } }
     .check-item {
@@ -185,11 +155,7 @@
     }
     .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
 
-    /* Exercise Cards with Per-Set Weight */
-    .ex-card {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
-      padding: 13px; margin-bottom: 10px;
-    }
+    .ex-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 13px; margin-bottom: 10px; }
     .ex-card.ready-up { border-color: var(--green); }
     .ex-card.back-warn { border-color: var(--amber); }
     .ex-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
@@ -224,7 +190,6 @@
       border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text); font-weight: 800;
     }
 
-    /* Per-Set Weight + Reps Grid */
     .sets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
     @media (max-width: 720px) { .sets-grid { grid-template-columns: 1fr; } }
     .set-box {
@@ -243,7 +208,6 @@
       border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--text); font-weight: 800;
     }
 
-    /* Feedback Bar */
     .feedback-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
     .fb-btn {
       border: 1.5px solid var(--border-strong); background: var(--surface-2); color: var(--muted);
@@ -258,31 +222,21 @@
       border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-size: 12px;
     }
 
-    /* Macro & Micronutrient Strip */
-    .macro-breakdown-bar {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
-      background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 11px;
-      padding: 10px; margin-bottom: 12px;
-    }
-    @media (max-width: 600px) { .macro-breakdown-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .mb-cell { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+    .essentials-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 13px; margin-bottom: 12px; }
+    .macro-breakdown-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
+    @media (max-width: 720px) { .macro-breakdown-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .mb-cell { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; }
     .mb-lbl { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .mb-val { font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; }
     .mb-sub { font-size: 10.5px; color: var(--blue); }
+    .mb-track { height: 5px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .mb-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 
-    /* Photo Review Editor Drawer */
-    .photo-review-box {
-      background: var(--surface-2); border: 1.5px solid var(--accent); border-radius: 12px;
-      padding: 12px; margin-top: 10px;
-    }
-    .review-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+    .photo-review-box { background: var(--surface-2); border: 1.5px solid var(--accent); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .review-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
     @media (max-width: 640px) { .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    /* Food Calculator & Homemade Builder */
-    .calc-box {
-      background: var(--surface-2); border: 1.5px solid var(--border-strong); border-radius: 12px;
-      padding: 12px; margin-bottom: 12px;
-    }
+    .calc-box { background: var(--surface-2); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .calc-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     @media (max-width: 680px) { .calc-grid { grid-template-columns: 1fr; } }
     .calc-preview {
@@ -321,7 +275,6 @@
       padding: 9px 11px; margin-bottom: 8px; font-size: 13px;
     }
 
-    /* Check-in & Charts */
     .checkin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
     @media (max-width: 768px) { .checkin-grid { grid-template-columns: 1fr; } }
     .checkin-box { background: var(--surface-2); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 12px; }
@@ -337,7 +290,6 @@
     .svg-wrap { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px 4px; }
     .svg-wrap svg { width: 100%; height: 155px; display: block; overflow: visible; }
 
-    /* Timeline & Blueprint */
     .timeline-card {
       background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--accent);
       border-radius: var(--radius); padding: 13px 14px; margin-bottom: 10px;
@@ -367,7 +319,6 @@
     .stage-card { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px; cursor: pointer; }
     .stage-card.active { border-color: var(--accent); background: rgba(200, 255, 0, 0.08); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); display: none;
       align-items: center; justify-content: center; padding: 14px; z-index: 100;
@@ -387,16 +338,14 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Gamified Milestone Celebration Banner -->
     <div id="milestoneBanner" class="milestone-banner">
       <div style="min-width:0; flex:1 1 auto;">
-        <div id="milestoneHeadline" style="font-size:13px; font-weight:900; color:var(--accent);">🏆 MILESTONE UNLOCKED: 19 Active Days & -1.8 kg Down!</div>
+        <div id="milestoneHeadline" style="font-size:13px; font-weight:900; color:var(--accent);">🏆 MILESTONE UNLOCKED: 20 Active Days & -1.8 kg Down!</div>
         <div id="milestoneSub" style="font-size:11.5px; color:var(--text); margin-top:2px;">Only 1.9 kg away from unlocking the Sub-85 kg Milestone badge!</div>
         <div id="milestonePills" class="ms-badges"></div>
       </div>
     </div>
 
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <div class="logo-box">PL//OS</div>
@@ -413,7 +362,6 @@
       <button class="btn-settings" onclick="openSettings()">⚙️ Settings & Sync</button>
     </header>
 
-    <!-- Summary Strip -->
     <section class="summary-grid">
       <div class="stat-card">
         <div class="stat-label">7-Day Rolling Avg</div>
@@ -437,7 +385,6 @@
       </div>
     </section>
 
-    <!-- Main Navigation -->
     <nav class="main-tabs">
       <button class="main-tab active" data-tab="workout" onclick="switchMainTab('workout')">🏋️ Tracker</button>
       <button class="main-tab" data-tab="nutrition" onclick="switchMainTab('nutrition')">🥗 Log Food</button>
@@ -446,7 +393,6 @@
       <button class="main-tab" data-tab="diary" onclick="switchMainTab('diary')">📓 Journey Diary</button>
     </nav>
 
-    <!-- TAB 1: ADAPTIVE WORKOUT TRACKER -->
     <main id="tab-workout">
       <div class="card">
         <div class="section-head">
@@ -455,7 +401,7 @@
             <p class="section-sub">Switch splits anytime or tap "Start New Week" for a clean weekly slate</p>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn" onclick="startFreshWeek()" title="Clear active reps/notes for a brand-new week while keeping all history">🆕 Start New Week</button>
+            <button type="button" class="btn" onclick="startFreshWeek()">🆕 Start New Week</button>
             <button type="button" class="btn btn-primary" onclick="openAiPlanQuestions()">🧠 Ask AI to Tailor Week</button>
           </div>
         </div>
@@ -535,15 +481,25 @@
       <div id="exercisesContainer"></div>
     </main>
 
-    <!-- TAB 2: STREAMLINED FOOD LOGGER -->
     <main id="tab-nutrition" class="hidden">
-      <div class="macro-breakdown-bar" id="dailyMacroStrip"></div>
+      <div class="essentials-card">
+        <div class="section-head" style="margin-bottom:8px;">
+          <div>
+            <h2 class="section-title">Daily Macros, Electrolytes & Micronutrients</h2>
+            <p class="section-sub">Tracks Protein, Carbs, Fats, Fiber, Omega-3, Potassium, Magnesium, Iron, Zinc & B12</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="auditDailyEssentials()">✨ AI Audit Today's Gaps</button>
+        </div>
+        <div class="macro-breakdown-bar" id="dailyMacroStrip"></div>
+        <div class="macro-breakdown-bar" id="dailyMicroStrip" style="margin-bottom:0;"></div>
+        <div id="essentialsAiOutput" class="status-banner" style="white-space:pre-wrap; color:var(--text);"></div>
+      </div>
 
       <div class="card">
         <div class="section-head">
           <div>
-            <h2 class="section-title">1. Raw vs. Cooked Gram Calculator (With Omega-3 & Micros)</h2>
-            <p class="section-sub">Switch Raw vs. Cooked weight so chicken/rice/dal macros stay accurate</p>
+            <h2 class="section-title">1. Raw vs. Cooked Gram Calculator (Full Nutrient Breakdown)</h2>
+            <p class="section-sub">Switch Raw vs. Cooked weight for accurate protein, fiber, electrolytes & vitamins</p>
           </div>
         </div>
 
@@ -571,8 +527,8 @@
 
           <div class="calc-preview">
             <div>
-              <div id="foodCalcSummary" style="font-weight:800; color:var(--accent);">300 kcal • 56g P • 0g C • 7g F</div>
-              <div id="foodMicroSummary" style="font-size:11px; color:var(--blue); margin-top:2px;">Omega-3: 175 mg • Micros: Niacin (B3), Vitamin B6, Selenium, Potassium</div>
+              <div id="foodCalcSummary" style="font-weight:800; color:var(--accent);">300 kcal • 56g P • 0g C • 7g F • 0g Fiber</div>
+              <div id="foodMicroSummary" style="font-size:11px; color:var(--blue); margin-top:2px;">Ω3: 175mg • K: 850mg • Mg: 72mg • Fe: 1.8mg • Zn: 2.5mg • B12: 0.8mcg</div>
             </div>
             <button type="button" class="btn btn-primary" onclick="logCalculatedFood()">+ Log Food</button>
           </div>
@@ -597,8 +553,8 @@
       <div class="card">
         <div class="section-head">
           <div>
-            <h2 class="section-title">2. Snap Photo or Dictate Meal (Editable Before Logging)</h2>
-            <p class="section-sub">Review and edit AI's detected items, grams, macros & Omega-3 before saving</p>
+            <h2 class="section-title">2. Snap Photo or Dictate Meal (AI Extracts All Essentials)</h2>
+            <p class="section-sub">Fetches Protein, Carbs, Fats, Fiber, Omega-3, Potassium, Magnesium, Iron, Zinc & B12 — editable before saving</p>
           </div>
         </div>
 
@@ -609,7 +565,7 @@
           <button class="fat-pill" data-fat="135" onclick="setFatMode(135)">Restaurant / Ghee (+135 kcal)</button>
         </div>
 
-        <textarea id="mealPrompt" class="textarea" placeholder="Optional note for photo OR describe meal (e.g., 4 boiled eggs, 1 scoop whey, cucumber salad)"></textarea>
+        <textarea id="mealPrompt" class="textarea" placeholder="Optional note for photo OR describe meal (e.g., 4 boiled eggs, 1 scoop whey, 150g cucumber)"></textarea>
 
         <div class="photo-actions">
           <label class="file-btn-wrap">
@@ -630,7 +586,7 @@
         <div id="foodStatus" class="status-banner"></div>
 
         <div id="photoReviewDrawer" class="photo-review-box hidden">
-          <div style="font-weight:800; font-size:13px; color:var(--accent);">✏️ Review & Edit Detected Meal Before Logging</div>
+          <div style="font-weight:800; font-size:13px; color:var(--accent);">✏️ Review & Edit Detected Meal & Essentials Before Logging</div>
           <label class="field-label">Detected Food Items (Edit if AI missed anything)</label>
           <input id="revName" class="text-input" />
           <div class="review-grid">
@@ -638,10 +594,17 @@
             <div><label class="field-label">Protein (g)</label><input id="revProt" class="text-input" type="number" step="0.5" /></div>
             <div><label class="field-label">Carbs (g)</label><input id="revCarbs" class="text-input" type="number" step="0.5" /></div>
             <div><label class="field-label">Fat (g)</label><input id="revFat" class="text-input" type="number" step="0.5" /></div>
+            <div><label class="field-label">Fiber (g)</label><input id="revFiber" class="text-input" type="number" step="0.5" /></div>
             <div><label class="field-label">Omega-3 (mg)</label><input id="revOmega" class="text-input" type="number" /></div>
+            <div><label class="field-label">Potassium (mg)</label><input id="revPot" class="text-input" type="number" /></div>
+            <div><label class="field-label">Magnesium (mg)</label><input id="revMag" class="text-input" type="number" /></div>
+            <div><label class="field-label">Iron (mg)</label><input id="revIron" class="text-input" type="number" step="0.1" /></div>
+            <div><label class="field-label">Zinc (mg)</label><input id="revZinc" class="text-input" type="number" step="0.1" /></div>
+            <div><label class="field-label">Vit B12 (mcg)</label><input id="revB12" class="text-input" type="number" step="0.1" /></div>
+            <div><label class="field-label">Vit D (IU)</label><input id="revVitD" class="text-input" type="number" /></div>
           </div>
-          <label class="field-label">Key Micronutrients</label>
-          <input id="revMicros" class="text-input" placeholder="e.g. Choline, Vitamin D, B12, Potassium" />
+          <label class="field-label">Key Micronutrient Summary</label>
+          <input id="revMicros" class="text-input" />
           <div class="btn-row" style="margin-top:10px;">
             <button type="button" class="btn btn-primary" onclick="confirmReviewedMeal()">✅ Confirm & Save to Log</button>
             <button type="button" class="btn" onclick="document.getElementById('photoReviewDrawer').classList.add('hidden')">Discard</button>
@@ -658,7 +621,6 @@
       </div>
     </main>
 
-    <!-- TAB 3: IDEAL PLAN REFERENCE -->
     <main id="tab-ideal" class="hidden">
       <div class="card">
         <div class="section-head">
@@ -676,7 +638,6 @@
       </div>
     </main>
 
-    <!-- TAB 4: GRAPHS, STEPS & PULL-UPS -->
     <main id="tab-recomp" class="hidden">
       <div class="card">
         <h2 class="section-title">Daily & Backfill Weigh-In / Step Counter</h2>
@@ -766,7 +727,6 @@
       </div>
     </main>
 
-    <!-- TAB 5: DIGITAL TRANSFORMATION DIARY -->
     <main id="tab-diary" class="hidden">
       <div class="card">
         <div class="section-head">
@@ -799,7 +759,6 @@
     </main>
   </div>
 
-  <!-- SETTINGS & CLOUD SYNC MODAL -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="section-head">
@@ -809,7 +768,7 @@
 
       <div style="background:var(--surface-2); border:1px solid var(--border-strong); border-radius:10px; padding:10px; margin-bottom:10px;">
         <div style="font-weight:800; font-size:13px; color:var(--blue);">☁️ 2-Way Phone ↔ Desktop Sync (Private GitHub Gist)</div>
-        <div style="font-size:11px; color:var(--muted); margin-top:2px;">Your Gist ID is pre-filled. Paste your Classic <code>ghp_...</code> token (gist scope) on both devices. Newer cloud state automatically syncs cleanly without overwriting previous weeks.</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:2px;">Paste your Classic <code>ghp_...</code> token (gist scope only) on both devices and tap Sync Now. API key is stripped before upload so it stays local and safe.</div>
 
         <label class="field-label">GitHub Gist ID</label>
         <input id="cfgGistId" class="text-input" value="5ab1b9a5357aa803064fbf39c07376ad" />
@@ -818,12 +777,12 @@
         <input id="cfgGistToken" class="text-input" type="password" placeholder="ghp_..." />
 
         <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-primary" onclick="syncWithGist(true)">🔄 Sync Now (Pull & Push)</button>
+          <button type="button" class="btn btn-primary" onclick="syncWithGist(true)">🔄 Force Sync Now (Pull & Push)</button>
         </div>
         <div id="syncDiag" style="font-size:11px; color:var(--muted); margin-top:6px;"></div>
       </div>
 
-      <label class="field-label">Google AI Studio API Key</label>
+      <label class="field-label">Google AI Studio API Key (Stored Locally Only)</label>
       <input id="cfgApiKey" class="text-input" type="password" placeholder="AIzaSy..." />
 
       <label class="field-label">Primary Gemini Model</label>
@@ -860,7 +819,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'progressive_lift_os_v19';
+    const STORAGE_KEY = 'progressive_lift_os_v21';
     const CLOUD_CFG_KEY = 'progressive_lift_cloud_cfg_v1';
     const DEFAULT_GIST_ID = '5ab1b9a5357aa803064fbf39c07376ad';
 
@@ -881,21 +840,21 @@
     }
 
     const FOOD_DB = [
-      { id: 'chicken_breast', name: 'Chicken Breast (Boneless)', unit: 'g', defaultQty: 250, step: 25, rawPer100: { kcal: 120, p: 22.5, c: 0, f: 2.6, omega3: 70 }, cookFactor: 1.35, micros: 'Niacin (B3), Vitamin B6, Selenium, Potassium' },
-      { id: 'whole_egg', name: 'Whole Egg (Boiled / Omelette)', unit: 'eggs', defaultQty: 4, step: 1, perUnit: { kcal: 78, p: 6.3, c: 0.6, f: 5.3, omega3: 45 }, micros: 'Choline (145mg), Vitamin D, B12, Lutein' },
-      { id: 'whey_scoop', name: 'Nakpro / Whey Protein (1 Scoop = 33g)', unit: 'scoops', defaultQty: 1, step: 0.5, perUnit: { kcal: 120, p: 24, c: 3, f: 1.5, omega3: 20 }, micros: 'Leucine (2.7g), Calcium, Phosphorus' },
-      { id: 'cucumber', name: 'Cucumber (Raw Sliced)', unit: 'g', defaultQty: 150, step: 50, rawPer100: { kcal: 15, p: 0.7, c: 3.6, f: 0.1, omega3: 5 }, cookFactor: 1.0, micros: 'Vitamin K, Potassium, Hydration (95% water)' },
-      { id: 'curd', name: 'Dahi / Curd (Home / Nandini)', unit: 'g', defaultQty: 200, step: 50, rawPer100: { kcal: 62, p: 3.5, c: 4.7, f: 3.1, omega3: 15 }, cookFactor: 1.0, micros: 'Probiotics, Calcium, Vitamin B12, Riboflavin' },
-      { id: 'paneer_std', name: 'Paneer — Regular', unit: 'g', defaultQty: 100, step: 25, rawPer100: { kcal: 265, p: 18.3, c: 1.2, f: 20.8, omega3: 40 }, cookFactor: 1.05, micros: 'Calcium, Phosphorus, Vitamin A, B12' },
-      { id: 'paneer_lowfat', name: 'Low-Fat High-Protein Paneer', unit: 'g', defaultQty: 100, step: 25, rawPer100: { kcal: 175, p: 25, c: 3, f: 7, omega3: 20 }, cookFactor: 1.05, micros: 'Calcium, Phosphorus, B12' },
-      { id: 'rice_grain', name: 'White Rice (Raw vs Cooked)', unit: 'g', defaultQty: 100, step: 25, rawPer100: { kcal: 360, p: 7.0, c: 79, f: 0.6, omega3: 10 }, cookFactor: 0.36, micros: 'Manganese, Folate, B1 (Thiamine)' },
-      { id: 'dal_moong', name: 'Moong / Toor Dal (Raw vs Cooked)', unit: 'g', defaultQty: 60, step: 20, rawPer100: { kcal: 345, p: 24, c: 60, f: 1.2, omega3: 35 }, cookFactor: 0.33, micros: 'Folate, Iron, Magnesium, Fiber (16g/100g raw)' },
-      { id: 'roti_atta', name: 'Whole Wheat Roti / Atta', unit: 'rotis', defaultQty: 3, step: 1, perUnit: { kcal: 105, p: 3.5, c: 21, f: 0.6, omega3: 15 }, micros: 'Dietary Fiber (2.7g), Iron, Magnesium' },
-      { id: 'oats_raw', name: 'Rolled Oats', unit: 'g', defaultQty: 50, step: 10, rawPer100: { kcal: 380, p: 13, c: 67, f: 6.5, omega3: 40 }, cookFactor: 0.35, micros: 'Beta-Glucan Fiber, Manganese, Zinc, Iron' },
-      { id: 'chia_seeds', name: 'Chia Seeds (Omega-3 Booster)', unit: 'g', defaultQty: 15, step: 5, rawPer100: { kcal: 486, p: 16.5, c: 42, f: 30.7, omega3: 17800 }, cookFactor: 1.0, micros: 'ALA Omega-3 (2,670mg/15g), Calcium, Fiber' },
-      { id: 'peanut_butter', name: 'Peanut Butter (Unsweetened)', unit: 'g', defaultQty: 16, step: 8, rawPer100: { kcal: 590, p: 25, c: 20, f: 50, omega3: 30 }, cookFactor: 1.0, micros: 'Vitamin E, Magnesium, Niacin, Monounsaturated Fat' },
-      { id: 'banana_med', name: 'Banana — Medium (Robusta)', unit: 'bananas', defaultQty: 1, step: 1, perUnit: { kcal: 105, p: 1.3, c: 27, f: 0.4, omega3: 30 }, micros: 'Potassium (422mg), Vitamin B6, Pre-Workout Glucose' },
-      { id: 'ghee_oil', name: 'Ghee / Cooking Oil (Homemade Tally)', unit: 'g', defaultQty: 10, step: 5, rawPer100: { kcal: 900, p: 0, c: 0, f: 100, omega3: 400 }, cookFactor: 1.0, micros: 'Vitamin A, E, K2 (Ghee) / Essential Fatty Acids' }
+      { id: 'chicken_breast', name: 'Chicken Breast (Boneless)', unit: 'g', defaultQty: 250, step: 25, rawPer100: { kcal: 120, p: 22.5, c: 0, f: 2.6, fiber: 0, omega3: 70, pot: 340, mag: 29, iron: 0.7, zinc: 1.0, b12: 0.3, vitd: 5 }, cookFactor: 1.35, micros: 'Niacin (B3), Vitamin B6, Selenium, Potassium' },
+      { id: 'whole_egg', name: 'Whole Egg (Boiled / Omelette)', unit: 'eggs', defaultQty: 4, step: 1, perUnit: { kcal: 78, p: 6.3, c: 0.6, f: 5.3, fiber: 0, omega3: 45, pot: 69, mag: 6, iron: 0.9, zinc: 0.6, b12: 0.6, vitd: 44 }, micros: 'Choline (145mg), Vitamin D, B12, Lutein' },
+      { id: 'whey_scoop', name: 'Nakpro / Whey Protein (1 Scoop = 33g)', unit: 'scoops', defaultQty: 1, step: 0.5, perUnit: { kcal: 120, p: 24, c: 3, f: 1.5, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2, vitd: 0 }, micros: 'Leucine (2.7g), Calcium (120mg), B12' },
+      { id: 'cucumber', name: 'Cucumber (Raw Sliced)', unit: 'g', defaultQty: 150, step: 50, rawPer100: { kcal: 15, p: 0.7, c: 3.6, f: 0.1, fiber: 0.5, omega3: 5, pot: 147, mag: 13, iron: 0.3, zinc: 0.2, b12: 0, vitd: 0 }, cookFactor: 1.0, micros: 'Vitamin K (16mcg), Potassium, Hydration (95%)' },
+      { id: 'curd', name: 'Dahi / Curd (Home / Nandini)', unit: 'g', defaultQty: 200, step: 50, rawPer100: { kcal: 62, p: 3.5, c: 4.7, f: 3.1, fiber: 0, omega3: 15, pot: 155, mag: 12, iron: 0.1, zinc: 0.6, b12: 0.4, vitd: 2 }, cookFactor: 1.0, micros: 'Probiotics, Calcium (120mg/100g), B12, Riboflavin' },
+      { id: 'paneer_std', name: 'Paneer — Regular', unit: 'g', defaultQty: 100, step: 25, rawPer100: { kcal: 265, p: 18.3, c: 1.2, f: 20.8, fiber: 0, omega3: 40, pot: 100, mag: 22, iron: 0.2, zinc: 2.8, b12: 0.8, vitd: 15 }, cookFactor: 1.05, micros: 'Calcium (480mg/100g), Zinc, Vitamin A, B12' },
+      { id: 'paneer_lowfat', name: 'Low-Fat High-Protein Paneer', unit: 'g', defaultQty: 100, step: 25, rawPer100: { kcal: 175, p: 25, c: 3, f: 7, fiber: 0, omega3: 20, pot: 120, mag: 25, iron: 0.2, zinc: 3.0, b12: 0.9, vitd: 10 }, cookFactor: 1.05, micros: 'Calcium (500mg/100g), Zinc, Phosphorus' },
+      { id: 'rice_grain', name: 'White Rice (Raw vs Cooked)', unit: 'g', defaultQty: 100, step: 25, rawPer100: { kcal: 360, p: 7.0, c: 79, f: 0.6, fiber: 1.3, omega3: 10, pot: 115, mag: 25, iron: 0.8, zinc: 1.1, b12: 0, vitd: 0 }, cookFactor: 0.36, micros: 'Manganese, Folate, Vitamin B1 (Thiamine)' },
+      { id: 'dal_moong', name: 'Moong / Toor Dal (Raw vs Cooked)', unit: 'g', defaultQty: 60, step: 20, rawPer100: { kcal: 345, p: 24, c: 60, f: 1.2, fiber: 16.3, omega3: 35, pot: 1246, mag: 189, iron: 6.7, zinc: 2.7, b12: 0, vitd: 0 }, cookFactor: 0.33, micros: 'High Fiber (16g), Potassium, Iron, Magnesium, Folate' },
+      { id: 'roti_atta', name: 'Whole Wheat Roti / Atta', unit: 'rotis', defaultQty: 3, step: 1, perUnit: { kcal: 105, p: 3.5, c: 21, f: 0.6, fiber: 2.7, omega3: 15, pot: 110, mag: 38, iron: 1.1, zinc: 0.8, b12: 0, vitd: 0 }, micros: 'Dietary Fiber (2.7g), Iron, Magnesium' },
+      { id: 'oats_raw', name: 'Rolled Oats', unit: 'g', defaultQty: 50, step: 10, rawPer100: { kcal: 380, p: 13, c: 67, f: 6.5, fiber: 10.6, omega3: 40, pot: 429, mag: 177, iron: 4.7, zinc: 4.0, b12: 0, vitd: 0 }, cookFactor: 0.35, micros: 'Beta-Glucan Fiber, Magnesium, Zinc, Iron' },
+      { id: 'chia_seeds', name: 'Chia Seeds (Omega-3 & Fiber Booster)', unit: 'g', defaultQty: 15, step: 5, rawPer100: { kcal: 486, p: 16.5, c: 42, f: 30.7, fiber: 34.4, omega3: 17800, pot: 407, mag: 335, iron: 7.7, zinc: 4.6, b12: 0, vitd: 0 }, cookFactor: 1.0, micros: 'ALA Omega-3 (2,670mg/15g), Fiber (5g/15g), Calcium' },
+      { id: 'peanut_butter', name: 'Peanut Butter (Unsweetened)', unit: 'g', defaultQty: 16, step: 8, rawPer100: { kcal: 590, p: 25, c: 20, f: 50, fiber: 8.0, omega3: 30, pot: 649, mag: 168, iron: 2.2, zinc: 2.9, b12: 0, vitd: 0 }, cookFactor: 1.0, micros: 'Vitamin E, Magnesium, Potassium, Niacin' },
+      { id: 'banana_med', name: 'Banana — Medium (Robusta)', unit: 'bananas', defaultQty: 1, step: 1, perUnit: { kcal: 105, p: 1.3, c: 27, f: 0.4, fiber: 3.1, omega3: 30, pot: 422, mag: 32, iron: 0.3, zinc: 0.2, b12: 0, vitd: 0 }, micros: 'Potassium (422mg), Vitamin B6, Pre-Workout Fuel' },
+      { id: 'ghee_oil', name: 'Ghee / Cooking Oil (Homemade Tally)', unit: 'g', defaultQty: 10, step: 5, rawPer100: { kcal: 900, p: 0, c: 0, f: 100, fiber: 0, omega3: 400, pot: 0, mag: 0, iron: 0, zinc: 0, b12: 0, vitd: 20 }, cookFactor: 1.0, micros: 'Fat-Soluble Vitamins A, E, K2' }
     ];
 
     const IDEAL_BLUEPRINTS = [
@@ -904,11 +863,11 @@
         name: 'Ideal Plan A: Home Cooking + 250g Raw Chicken + Eggs + Whey (2,275 kcal | 189g P)',
         kcal: 2275, protein: 189, steps: 10000,
         meals: [
-          { slot: '1. Pre-Workout (Morning Fuel)', item: 'Black Coffee + 1 Medium Banana + Pinch of Salt', kcal: 110, p: 1, c: 27, f: 0, omega3: 30, micros: 'Potassium, B6' },
-          { slot: '2. Post-Workout Breakfast', item: '1 Scoop Nakpro Whey + 4 Whole Boiled Eggs', kcal: 430, p: 49, c: 5, f: 22, omega3: 200, micros: 'Choline, Vit D, B12' },
-          { slot: '3. Lunch (Home / Cook)', item: '3 Phulka Roti + 150g Dal/Sabzi + 150g Curd + 150g Cucumber', kcal: 580, p: 24, c: 96, f: 11, omega3: 75, micros: 'Probiotics, Vit K, Fiber' },
-          { slot: '4. Evening Protein Anchor', item: '250g Raw Chicken Breast (Air-Fried, 1 tsp Oil)', kcal: 390, p: 56, c: 0, f: 16, omega3: 195, micros: 'Niacin, B6, Selenium' },
-          { slot: '5. Dinner (Light & Clean)', item: '2 Phulka Roti + 150g Cooked Rice/Dal + 1 Scoop Whey + 15g Chia', kcal: 765, p: 59, c: 118, f: 13, omega3: 2710, micros: 'ALA Omega-3, Magnesium' }
+          { slot: '1. Pre-Workout (Morning Fuel)', item: 'Black Coffee + 1 Medium Banana + Pinch of Salt', kcal: 110, p: 1, c: 27, f: 0, fiber: 3.1, omega3: 30, pot: 422, mag: 32, iron: 0.3, zinc: 0.2, b12: 0, vitd: 0, micros: 'Potassium, B6' },
+          { slot: '2. Post-Workout Breakfast', item: '1 Scoop Nakpro Whey + 4 Whole Boiled Eggs', kcal: 430, p: 49, c: 5, f: 22, fiber: 0.5, omega3: 200, pot: 436, mag: 49, iron: 4.0, zinc: 2.9, b12: 3.6, vitd: 176, micros: 'Choline, Vit D, B12' },
+          { slot: '3. Lunch (Home / Cook)', item: '3 Phulka Roti + 150g Dal/Sabzi + 150g Curd + 150g Cucumber', kcal: 580, p: 24, c: 96, f: 11, fiber: 14.5, omega3: 75, pot: 1150, mag: 210, iron: 6.2, zinc: 4.2, b12: 0.6, vitd: 3, micros: 'Probiotics, Fiber, Potassium' },
+          { slot: '4. Evening Protein Anchor', item: '250g Raw Chicken Breast (Air-Fried, 1 tsp Oil)', kcal: 390, p: 56, c: 0, f: 16, fiber: 0, omega3: 195, pot: 850, mag: 72, iron: 1.8, zinc: 2.5, b12: 0.8, vitd: 12, micros: 'Niacin, B6, Selenium' },
+          { slot: '5. Dinner (Light & Clean)', item: '2 Phulka Roti + 150g Cooked Rice/Dal + 1 Scoop Whey + 15g Chia', kcal: 765, p: 59, c: 118, f: 13, fiber: 14.2, omega3: 2710, pot: 680, mag: 195, iron: 4.9, zinc: 3.6, b12: 1.2, vitd: 0, micros: 'ALA Omega-3, Magnesium, Fiber' }
         ]
       }
     ];
@@ -1083,14 +1042,13 @@
       { id: 4, title: 'Stage 4: Strict Unassisted', desc: '1–3 → 8 → 15 → 30 strict pull-ups (Feb 28, 2028 target)' }
     ];
 
-    /* PRE-SEEDED WITH YOUR COMPLETE DEC 12, 2026 BACKUP */
     const SEED_STATE = {
       updatedAt: 1797065948314,
       lastActiveDate: todayKey(),
       apiKey: '',
       model: 'gemini-3.5-flash-lite',
       targets: { kcal: 2300, protein: 185, goalWeight: 82.5 },
-      mainTab: 'workout',
+      mainTab: 'nutrition',
       activeSplit: '3day',
       activeDay: 'fb1',
       readiness: { back: 'mild_back', energy: 'normal', focus: 'pullups_recomp' },
@@ -1108,137 +1066,137 @@
       },
       mealsByDate: {
         '2026-11-24': [
-          { id: 1795492889678, name: '1 Scoop Whey + Water', kcal: 120, protein: 24, carbs: 3, fat: 1.5, omega3: 20 },
-          { id: 1795492891617, name: '4 Whole Boiled Eggs', kcal: 310, protein: 25, carbs: 2, fat: 21, omega3: 180 },
-          { id: 1795520017697, name: 'Indian Tea, Roti, Chettinad Chicken, and Biscuits', kcal: 885, protein: 28, carbs: 112, fat: 37, omega3: 60 },
-          { id: 1795527462012, name: 'Bhelpuri and Chai', kcal: 410, protein: 8, carbs: 65, fat: 13, omega3: 10 },
-          { id: 1795531626954, name: 'Veg pulao with dal and chana masala', kcal: 580, protein: 16, carbs: 85, fat: 20, omega3: 25 },
-          { id: 1795536808263, name: 'Perk 3 Indian Meal', kcal: 650, protein: 18, carbs: 75, fat: 30, omega3: 20 }
+          { id: 1795492889678, name: '1 Scoop Whey + Water', kcal: 120, protein: 24, carbs: 3, fat: 1.5, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1795492891617, name: '4 Whole Boiled Eggs', kcal: 310, protein: 25, carbs: 2, fat: 21, fiber: 0, omega3: 180, pot: 276, mag: 24, iron: 3.6, zinc: 2.4, b12: 2.4 },
+          { id: 1795520017697, name: 'Indian Tea, Roti, Chettinad Chicken, and Biscuits', kcal: 885, protein: 28, carbs: 112, fat: 37, fiber: 6, omega3: 60, pot: 420, mag: 65, iron: 2.5, zinc: 1.8, b12: 0.5 },
+          { id: 1795527462012, name: 'Bhelpuri and Chai', kcal: 410, protein: 8, carbs: 65, fat: 13, fiber: 5, omega3: 10, pot: 280, mag: 40, iron: 1.8, zinc: 0.8, b12: 0.2 },
+          { id: 1795531626954, name: 'Veg pulao with dal and chana masala', kcal: 580, protein: 16, carbs: 85, fat: 20, fiber: 9, omega3: 25, pot: 540, mag: 85, iron: 3.2, zinc: 1.5, b12: 0 },
+          { id: 1795536808263, name: 'Perk 3 Indian Meal', kcal: 650, protein: 18, carbs: 75, fat: 30, fiber: 5, omega3: 20, pot: 350, mag: 55, iron: 2.0, zinc: 1.2, b12: 0.2 }
         ],
         '2026-11-25': [
-          { id: 1795575285066, name: 'Black Coffee and Banana', kcal: 110, protein: 1, carbs: 27, fat: 0, omega3: 30 },
-          { id: 1795575290503, name: '1 Scoop Whey + Water', kcal: 120, protein: 24, carbs: 3, fat: 1.5, omega3: 20 },
-          { id: 1795575293463, name: '4 Whole Boiled Eggs', kcal: 310, protein: 25, carbs: 2, fat: 21, omega3: 180 },
-          { id: 1795591496223, name: 'Milk and Hide & Seek Biscuits', kcal: 210, protein: 8, carbs: 30, fat: 7, omega3: 10 },
-          { id: 1795613632586, name: 'Paneer Biryani Meal with Manchurian and Tea', kcal: 1280, protein: 36, carbs: 155, fat: 58, omega3: 40 },
-          { id: 1795619210790, name: 'Khichdi with Dal, Aloo Fry, and Papad', kcal: 620, protein: 18, carbs: 85, fat: 23, omega3: 25 }
+          { id: 1795575285066, name: 'Black Coffee and Banana', kcal: 110, protein: 1, carbs: 27, fat: 0, fiber: 3.1, omega3: 30, pot: 470, mag: 38, iron: 0.3, zinc: 0.2, b12: 0 },
+          { id: 1795575290503, name: '1 Scoop Whey + Water', kcal: 120, protein: 24, carbs: 3, fat: 1.5, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1795575293463, name: '4 Whole Boiled Eggs', kcal: 310, protein: 25, carbs: 2, fat: 21, fiber: 0, omega3: 180, pot: 276, mag: 24, iron: 3.6, zinc: 2.4, b12: 2.4 },
+          { id: 1795591496223, name: 'Milk and Hide & Seek Biscuits', kcal: 210, protein: 8, carbs: 30, fat: 7, fiber: 1, omega3: 10, pot: 220, mag: 20, iron: 0.6, zinc: 0.6, b12: 0.5 },
+          { id: 1795613632586, name: 'Paneer Biryani Meal with Manchurian and Tea', kcal: 1280, protein: 36, carbs: 155, fat: 58, fiber: 7, omega3: 40, pot: 480, mag: 70, iron: 2.4, zinc: 3.2, b12: 0.9 },
+          { id: 1795619210790, name: 'Khichdi with Dal, Aloo Fry, and Papad', kcal: 620, protein: 18, carbs: 85, fat: 23, fiber: 8, omega3: 25, pot: 620, mag: 80, iron: 2.8, zinc: 1.4, b12: 0 }
         ],
         '2026-11-26': [
-          { id: 1795668491027, name: '1 Scoop Whey + Water', kcal: 120, protein: 24, carbs: 3, fat: 1.5, omega3: 20 },
-          { id: 1795668495871, name: '4 Whole Boiled Eggs', kcal: 310, protein: 25, carbs: 2, fat: 21, omega3: 180 },
-          { id: 1795678030798, name: 'Rice, roti, aloo gobi sabzi, dal/kadhi, cucumber, and onion', kcal: 590, protein: 14, carbs: 95, fat: 17, omega3: 30 },
-          { id: 1795690677810, name: '2 Milk No Maida Bread with Peanut Butter Chocolate Crunchy', kcal: 380, protein: 12, carbs: 42, fat: 19, omega3: 15 },
-          { id: 1795694082590, name: '1 strong coffee less sugar', kcal: 45, protein: 2, carbs: 6, fat: 1, omega3: 0 },
-          { id: 1795703597099, name: 'Chapati Kadhi Alu Matar Grilled Chicken', kcal: 670, protein: 42, carbs: 64, fat: 27, omega3: 90 }
+          { id: 1795668491027, name: '1 Scoop Whey + Water', kcal: 120, protein: 24, carbs: 3, fat: 1.5, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1795668495871, name: '4 Whole Boiled Eggs', kcal: 310, protein: 25, carbs: 2, fat: 21, fiber: 0, omega3: 180, pot: 276, mag: 24, iron: 3.6, zinc: 2.4, b12: 2.4 },
+          { id: 1795678030798, name: 'Rice, roti, aloo gobi sabzi, dal/kadhi, cucumber, and onion', kcal: 590, protein: 14, carbs: 95, fat: 17, fiber: 9, omega3: 30, pot: 680, mag: 85, iron: 2.9, zinc: 1.5, b12: 0.2 },
+          { id: 1795690677810, name: '2 Milk No Maida Bread with Peanut Butter Chocolate Crunchy', kcal: 380, protein: 12, carbs: 42, fat: 19, fiber: 4, omega3: 15, pot: 240, mag: 55, iron: 1.5, zinc: 1.1, b12: 0 },
+          { id: 1795694082590, name: '1 strong coffee less sugar', kcal: 45, protein: 2, carbs: 6, fat: 1, fiber: 0, omega3: 0, pot: 90, mag: 10, iron: 0, zinc: 0.1, b12: 0.2 },
+          { id: 1795703597099, name: 'Chapati Kadhi Alu Matar Grilled Chicken', kcal: 670, protein: 42, carbs: 64, fat: 27, fiber: 7, omega3: 90, pot: 690, mag: 75, iron: 2.6, zinc: 2.1, b12: 0.6 }
         ],
         '2026-11-27': [
-          { id: 1795755371492, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, omega3: 20 },
-          { id: 1795755383998, name: 'Sugarcane Juice', kcal: 270, protein: 2, carbs: 66, fat: 0, omega3: 0 },
-          { id: 1795764731923, name: 'Chapati, Egg Curry, Dal, and Cucumber', kcal: 550, protein: 24, carbs: 65, fat: 21, omega3: 95 },
-          { id: 1795776867108, name: 'Milk Bread with Peanut Butter', kcal: 310, protein: 11, carbs: 42, fat: 12, omega3: 15 },
-          { id: 1795789357843, name: 'Rice with Dal and Egg Curry', kcal: 620, protein: 24, carbs: 78, fat: 23, omega3: 95 }
+          { id: 1795755371492, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1795755383998, name: 'Sugarcane Juice', kcal: 270, protein: 2, carbs: 66, fat: 0, fiber: 0, omega3: 0, pot: 310, mag: 25, iron: 1.2, zinc: 0.2, b12: 0 },
+          { id: 1795764731923, name: 'Chapati, Egg Curry, Dal, and Cucumber', kcal: 550, protein: 24, carbs: 65, fat: 21, fiber: 8, omega3: 95, pot: 590, mag: 78, iron: 3.1, zinc: 1.9, b12: 0.8 },
+          { id: 1795776867108, name: 'Milk Bread with Peanut Butter', kcal: 310, protein: 11, carbs: 42, fat: 12, fiber: 3.5, omega3: 15, pot: 220, mag: 48, iron: 1.4, zinc: 1.0, b12: 0 },
+          { id: 1795789357843, name: 'Rice with Dal and Egg Curry', kcal: 620, protein: 24, carbs: 78, fat: 23, fiber: 6, omega3: 95, pot: 510, mag: 68, iron: 2.9, zinc: 1.8, b12: 0.8 }
         ],
         '2026-11-28': [
-          { id: 1795840509084, name: 'Peanut Butter with Whole Wheat Milk Bread', kcal: 340, protein: 13, carbs: 38, fat: 15, omega3: 15 },
-          { id: 1795841690460, name: 'Indian Tea with Milk and Sugar', kcal: 120, protein: 3, carbs: 18, fat: 4, omega3: 5 },
-          { id: 1795851388732, name: 'Roti with French beans stir-fry, boiled eggs, dal, and onion', kcal: 620, protein: 30, carbs: 78, fat: 20, omega3: 100 },
-          { id: 1795860683597, name: 'Healthy Master Palak Chips Masala', kcal: 140, protein: 2, carbs: 18, fat: 7, omega3: 10 },
-          { id: 1795861662932, name: 'Beetroot and Ragi Chips Snack', kcal: 330, protein: 5, carbs: 42, fat: 16, omega3: 15 },
-          { id: 1795874592056, name: 'Beetroot Palak Chips & Filter Coffee', kcal: 210, protein: 4, carbs: 24, fat: 11, omega3: 10 },
-          { id: 1795878400544, name: 'Tandoori chicken, chole, roti, dal, and salad', kcal: 780, protein: 65, carbs: 52, fat: 36, omega3: 110 },
-          { id: 1795888649972, name: 'Death by Chocolate Waffle', kcal: 550, protein: 8, carbs: 65, fat: 28, omega3: 10 }
+          { id: 1795840509084, name: 'Peanut Butter with Whole Wheat Milk Bread', kcal: 340, protein: 13, carbs: 38, fat: 15, fiber: 4.5, omega3: 15, pot: 250, mag: 58, iron: 1.6, zinc: 1.2, b12: 0 },
+          { id: 1795841690460, name: 'Indian Tea with Milk and Sugar', kcal: 120, protein: 3, carbs: 18, fat: 4, fiber: 0, omega3: 5, pot: 140, mag: 12, iron: 0, zinc: 0.3, b12: 0.4 },
+          { id: 1795851388732, name: 'Roti with French beans stir-fry, boiled eggs, dal, and onion', kcal: 620, protein: 30, carbs: 78, fat: 20, fiber: 10, omega3: 100, pot: 680, mag: 92, iron: 3.6, zinc: 2.2, b12: 1.2 },
+          { id: 1795860683597, name: 'Healthy Master Palak Chips Masala', kcal: 140, protein: 2, carbs: 18, fat: 7, fiber: 2, omega3: 10, pot: 120, mag: 18, iron: 0.8, zinc: 0.3, b12: 0 },
+          { id: 1795861662932, name: 'Beetroot and Ragi Chips Snack', kcal: 330, protein: 5, carbs: 42, fat: 16, fiber: 4, omega3: 15, pot: 220, mag: 35, iron: 1.5, zinc: 0.6, b12: 0 },
+          { id: 1795874592056, name: 'Beetroot Palak Chips & Filter Coffee', kcal: 210, protein: 4, carbs: 24, fat: 11, fiber: 2, omega3: 10, pot: 180, mag: 22, iron: 0.7, zinc: 0.4, b12: 0.2 },
+          { id: 1795878400544, name: 'Tandoori chicken, chole, roti, dal, and salad', kcal: 780, protein: 65, carbs: 52, fat: 36, fiber: 9, omega3: 110, pot: 780, mag: 95, iron: 3.8, zinc: 3.1, b12: 0.6 },
+          { id: 1795888649972, name: 'Death by Chocolate Waffle', kcal: 550, protein: 8, carbs: 65, fat: 28, fiber: 2, omega3: 10, pot: 180, mag: 35, iron: 1.5, zinc: 0.7, b12: 0.3 }
         ],
         '2026-11-29': [
-          { id: 1795932697853, name: 'Upma with coconut chutney and sambar', kcal: 485, protein: 14, carbs: 72, fat: 16, omega3: 20 },
-          { id: 1795933289663, name: 'Masala Chai', kcal: 90, protein: 3, carbs: 12, fat: 3, omega3: 5 },
-          { id: 1795943191025, name: 'Chicken Biryani with Gravy and Raita', kcal: 780, protein: 38, carbs: 82, fat: 32, omega3: 80 },
-          { id: 1795966747675, name: 'Indian Tea (Chai with Milk and Sugar)', kcal: 90, protein: 2, carbs: 13, fat: 3, omega3: 5 },
-          { id: 1795966758119, name: 'Chicken Egg Fried Rice', kcal: 620, protein: 32, carbs: 68, fat: 24, omega3: 110 },
-          { id: 1795966762610, name: 'Pepsi', kcal: 150, protein: 0, carbs: 41, fat: 0, omega3: 0 }
+          { id: 1795932697853, name: 'Upma with coconut chutney and sambar', kcal: 485, protein: 14, carbs: 72, fat: 16, fiber: 7, omega3: 20, pot: 420, mag: 62, iron: 2.2, zinc: 1.1, b12: 0 },
+          { id: 1795933289663, name: 'Masala Chai', kcal: 90, protein: 3, carbs: 12, fat: 3, fiber: 0, omega3: 5, pot: 120, mag: 10, iron: 0, zinc: 0.3, b12: 0.3 },
+          { id: 1795943191025, name: 'Chicken Biryani with Gravy and Raita', kcal: 780, protein: 38, carbs: 82, fat: 32, fiber: 4, omega3: 80, pot: 490, mag: 58, iron: 2.1, zinc: 2.2, b12: 0.6 },
+          { id: 1795966747675, name: 'Indian Tea (Chai with Milk and Sugar)', kcal: 90, protein: 2, carbs: 13, fat: 3, fiber: 0, omega3: 5, pot: 110, mag: 10, iron: 0, zinc: 0.2, b12: 0.3 },
+          { id: 1795966758119, name: 'Chicken Egg Fried Rice', kcal: 620, protein: 32, carbs: 68, fat: 24, fiber: 3, omega3: 110, pot: 380, mag: 45, iron: 2.2, zinc: 1.9, b12: 0.9 },
+          { id: 1795966762610, name: 'Pepsi', kcal: 150, protein: 0, carbs: 41, fat: 0, fiber: 0, omega3: 0, pot: 5, mag: 0, iron: 0, zinc: 0, b12: 0 }
         ],
         '2026-11-30': [
-          { id: 1796027790028, name: 'Moong Dal Paratha, Chana & Curd', kcal: 710, protein: 30, carbs: 92, fat: 24, omega3: 35 },
-          { id: 1796042243771, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, omega3: 20 },
-          { id: 1796042270925, name: 'Coffee (with milk and sugar)', kcal: 75, protein: 2, carbs: 12, fat: 2, omega3: 0 },
-          { id: 1796052035682, name: '3 Roti with Green Moong Dal', kcal: 520, protein: 19, carbs: 74, fat: 16, omega3: 30 },
-          { id: 1796057141655, name: '4 Boiled Eggs (Plain)', kcal: 312, protein: 25, carbs: 2, fat: 22, omega3: 180 }
+          { id: 1796027790028, name: 'Moong Dal Paratha, Chana & Curd', kcal: 710, protein: 30, carbs: 92, fat: 24, fiber: 11, omega3: 35, pot: 640, mag: 95, iron: 3.5, zinc: 2.0, b12: 0.4 },
+          { id: 1796042243771, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1796042270925, name: 'Coffee (with milk and sugar)', kcal: 75, protein: 2, carbs: 12, fat: 2, fiber: 0, omega3: 0, pot: 110, mag: 10, iron: 0, zinc: 0.2, b12: 0.2 },
+          { id: 1796052035682, name: '3 Roti with Green Moong Dal', kcal: 520, protein: 19, carbs: 74, fat: 16, fiber: 11, omega3: 30, pot: 610, mag: 92, iron: 3.4, zinc: 1.8, b12: 0 },
+          { id: 1796057141655, name: '4 Boiled Eggs (Plain)', kcal: 312, protein: 25, carbs: 2, fat: 22, fiber: 0, omega3: 180, pot: 276, mag: 24, iron: 3.6, zinc: 2.4, b12: 2.4 }
         ],
         '2026-12-01': [
-          { id: 1796092458647, name: 'Banana and Black Coffee', kcal: 110, protein: 1, carbs: 28, fat: 0, omega3: 30 },
-          { id: 1796112340898, name: 'Rice with whole green moong dal, bitter gourd sabzi, and salad', kcal: 525, protein: 15, carbs: 95, fat: 9, omega3: 35 },
-          { id: 1796137831058, name: 'Jeera rice with dal fry and mixed veg sabzi', kcal: 520, protein: 15, carbs: 85, fat: 14, omega3: 25 }
+          { id: 1796092458647, name: 'Banana and Black Coffee', kcal: 110, protein: 1, carbs: 28, fat: 0, fiber: 3.1, omega3: 30, pot: 470, mag: 38, iron: 0.3, zinc: 0.2, b12: 0 },
+          { id: 1796112340898, name: 'Rice with whole green moong dal, bitter gourd sabzi, and salad', kcal: 525, protein: 15, carbs: 95, fat: 9, fiber: 10, omega3: 35, pot: 680, mag: 88, iron: 3.1, zinc: 1.5, b12: 0 },
+          { id: 1796137831058, name: 'Jeera rice with dal fry and mixed veg sabzi', kcal: 520, protein: 15, carbs: 85, fat: 14, fiber: 8, omega3: 25, pot: 540, mag: 72, iron: 2.5, zinc: 1.3, b12: 0 }
         ],
         '2026-12-02': [
-          { id: 1796199871055, name: 'Whey and 4 Boiled Eggs', kcal: 410, protein: 55, carbs: 5, fat: 19, omega3: 200 },
-          { id: 1796200774430, name: 'Chole Lauki Rice Meal with Raita', kcal: 645, protein: 20, carbs: 85, fat: 24, omega3: 25 },
-          { id: 1796223491172, name: 'Veg Fried Rice with Chana Masala and Potato Curry', kcal: 645, protein: 15, carbs: 95, fat: 22, omega3: 20 },
-          { id: 1796223511546, name: 'Chocolate milk', kcal: 200, protein: 8, carbs: 26, fat: 7, omega3: 10 },
-          { id: 1796223520897, name: 'Assam Thali with Rice and Fish Curry', kcal: 680, protein: 32, carbs: 85, fat: 22, omega3: 650 }
+          { id: 1796199871055, name: 'Whey and 4 Boiled Eggs', kcal: 410, protein: 55, carbs: 5, fat: 19, fiber: 0.5, omega3: 200, pot: 436, mag: 49, iron: 4.0, zinc: 2.9, b12: 3.6 },
+          { id: 1796200774430, name: 'Chole Lauki Rice Meal with Raita', kcal: 645, protein: 20, carbs: 85, fat: 24, fiber: 9, omega3: 25, pot: 610, mag: 82, iron: 3.0, zinc: 1.8, b12: 0.3 },
+          { id: 1796223491172, name: 'Veg Fried Rice with Chana Masala and Potato Curry', kcal: 645, protein: 15, carbs: 95, fat: 22, fiber: 8, omega3: 20, pot: 590, mag: 75, iron: 2.6, zinc: 1.4, b12: 0 },
+          { id: 1796223511546, name: 'Chocolate milk', kcal: 200, protein: 8, carbs: 26, fat: 7, fiber: 1, omega3: 10, pot: 320, mag: 32, iron: 0.6, zinc: 0.9, b12: 0.8 },
+          { id: 1796223520897, name: 'Assam Thali with Rice and Fish Curry', kcal: 680, protein: 32, carbs: 85, fat: 22, fiber: 5, omega3: 650, pot: 640, mag: 75, iron: 2.2, zinc: 1.8, b12: 2.8 }
         ],
         '2026-12-03': [
-          { id: 1796272470968, name: 'Banana and Black Coffee', kcal: 110, protein: 1, carbs: 27, fat: 0, omega3: 30 },
-          { id: 1796272478073, name: 'Whey Protein with Water', kcal: 120, protein: 24, carbs: 3, fat: 1, omega3: 20 },
-          { id: 1796272490246, name: '2 Bread and Peanut Butter', kcal: 340, protein: 12, carbs: 38, fat: 16, omega3: 15 },
-          { id: 1796285595200, name: 'Whole Wheat and Sourdough Bread with Cheese, Eggs, and Veggies', kcal: 740, protein: 40, carbs: 76, fat: 30, omega3: 110 },
-          { id: 1796295915527, name: 'Protein Chips Sour Cream & Onion', kcal: 160, protein: 10, carbs: 18, fat: 5, omega3: 10 },
-          { id: 1796308270031, name: 'Sourdough Tandoori Chicken with Ghee and Carrots', kcal: 680, protein: 45, carbs: 55, fat: 32, omega3: 120 },
-          { id: 1796308276629, name: 'Cheese (20g)', kcal: 75, protein: 5, carbs: 1, fat: 6, omega3: 15 }
+          { id: 1796272470968, name: 'Banana and Black Coffee', kcal: 110, protein: 1, carbs: 27, fat: 0, fiber: 3.1, omega3: 30, pot: 470, mag: 38, iron: 0.3, zinc: 0.2, b12: 0 },
+          { id: 1796272478073, name: 'Whey Protein with Water', kcal: 120, protein: 24, carbs: 3, fat: 1, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1796272490246, name: '2 Bread and Peanut Butter', kcal: 340, protein: 12, carbs: 38, fat: 16, fiber: 4, omega3: 15, pot: 240, mag: 55, iron: 1.5, zinc: 1.1, b12: 0 },
+          { id: 1796285595200, name: 'Whole Wheat and Sourdough Bread with Cheese, Eggs, and Veggies', kcal: 740, protein: 40, carbs: 76, fat: 30, fiber: 7, omega3: 110, pot: 460, mag: 68, iron: 3.2, zinc: 3.1, b12: 1.8 },
+          { id: 1796295915527, name: 'Protein Chips Sour Cream & Onion', kcal: 160, protein: 10, carbs: 18, fat: 5, fiber: 2, omega3: 10, pot: 140, mag: 20, iron: 0.6, zinc: 0.5, b12: 0 },
+          { id: 1796308270031, name: 'Sourdough Tandoori Chicken with Ghee and Carrots', kcal: 680, protein: 45, carbs: 55, fat: 32, fiber: 5, omega3: 120, pot: 620, mag: 68, iron: 2.1, zinc: 2.2, b12: 0.6 },
+          { id: 1796308276629, name: 'Cheese (20g)', kcal: 75, protein: 5, carbs: 1, fat: 6, fiber: 0, omega3: 15, pot: 20, mag: 6, iron: 0.1, zinc: 0.7, b12: 0.3 }
         ],
         '2026-12-04': [
-          { id: 1796363614525, name: 'Bread with Peanut Butter and Whey', kcal: 520, protein: 30, carbs: 50, fat: 22, omega3: 35 },
-          { id: 1796374273980, name: 'Maggi noodles with soup and boiled eggs', kcal: 565, protein: 27, carbs: 64, fat: 23, omega3: 95 },
-          { id: 1796374284375, name: 'Sourdough Bread and Cucumber', kcal: 210, protein: 7, carbs: 38, fat: 4, omega3: 10 },
-          { id: 1796386001491, name: 'Coffee (with milk and sugar)', kcal: 90, protein: 3, carbs: 12, fat: 3, omega3: 5 },
-          { id: 1796395138713, name: 'Tandoori Paneer with Whole Wheat Bread and Carrots', kcal: 785, protein: 45, carbs: 72, fat: 36, omega3: 45 }
+          { id: 1796363614525, name: 'Bread with Peanut Butter and Whey', kcal: 520, protein: 30, carbs: 50, fat: 22, fiber: 4.5, omega3: 35, pot: 410, mag: 78, iron: 1.9, zinc: 1.6, b12: 1.2 },
+          { id: 1796374273980, name: 'Maggi noodles with soup and boiled eggs', kcal: 565, protein: 27, carbs: 64, fat: 23, fiber: 3, omega3: 95, pot: 310, mag: 38, iron: 2.8, zinc: 1.6, b12: 1.2 },
+          { id: 1796374284375, name: 'Sourdough Bread and Cucumber', kcal: 210, protein: 7, carbs: 38, fat: 4, fiber: 3.5, omega3: 10, pot: 280, mag: 32, iron: 1.4, zinc: 0.7, b12: 0 },
+          { id: 1796386001491, name: 'Coffee (with milk and sugar)', kcal: 90, protein: 3, carbs: 12, fat: 3, fiber: 0, omega3: 5, pot: 120, mag: 10, iron: 0, zinc: 0.2, b12: 0.3 },
+          { id: 1796395138713, name: 'Tandoori Paneer with Whole Wheat Bread and Carrots', kcal: 785, protein: 45, carbs: 72, fat: 36, fiber: 7, omega3: 45, pot: 480, mag: 65, iron: 2.1, zinc: 3.8, b12: 1.1 }
         ],
         '2026-12-05': [
-          { id: 1796447095470, name: 'Whole Wheat Bread with PB, Banana, and Ghee', kcal: 440, protein: 12, carbs: 62, fat: 18, omega3: 65 },
-          { id: 1796458161144, name: 'Maggi noodles with boiled eggs', kcal: 480, protein: 20, carbs: 58, fat: 19, omega3: 95 },
-          { id: 1796464989508, name: 'Ragi Chips Masala & Vegan Cheddar Chickpea Puffs', kcal: 280, protein: 6, carbs: 38, fat: 12, omega3: 15 }
+          { id: 1796447095470, name: 'Whole Wheat Bread with PB, Banana, and Ghee', kcal: 440, protein: 12, carbs: 62, fat: 18, fiber: 7, omega3: 65, pot: 640, mag: 82, iron: 1.7, zinc: 1.2, b12: 0 },
+          { id: 1796458161144, name: 'Maggi noodles with boiled eggs', kcal: 480, protein: 20, carbs: 58, fat: 19, fiber: 2.5, omega3: 95, pot: 250, mag: 32, iron: 2.5, zinc: 1.5, b12: 1.2 },
+          { id: 1796464989508, name: 'Ragi Chips Masala & Vegan Cheddar Chickpea Puffs', kcal: 280, protein: 6, carbs: 38, fat: 12, fiber: 4, omega3: 15, pot: 210, mag: 34, iron: 1.4, zinc: 0.6, b12: 0 }
         ],
         '2026-12-06': [
-          { id: 1796536102529, name: 'Double Egg Dosa with Coffee (+Tadka/Ghee)', kcal: 560, protein: 15, carbs: 48, fat: 35, omega3: 110 },
-          { id: 1796547090719, name: 'Thai Chicken Egg Fried Rice with Chilli Oil (+Tadka/Ghee)', kcal: 815, protein: 34, carbs: 72, fat: 43, omega3: 125 },
-          { id: 1796570876272, name: 'Coke, Chicken Popcorn, Chicken Shawarma (+Tadka/Ghee)', kcal: 1075, protein: 60, carbs: 75, fat: 57, omega3: 90 }
+          { id: 1796536102529, name: 'Double Egg Dosa with Coffee (+Tadka/Ghee)', kcal: 560, protein: 15, carbs: 48, fat: 35, fiber: 3, omega3: 110, pot: 290, mag: 38, iron: 2.4, zinc: 1.5, b12: 1.3 },
+          { id: 1796547090719, name: 'Thai Chicken Egg Fried Rice with Chilli Oil (+Tadka/Ghee)', kcal: 815, protein: 34, carbs: 72, fat: 43, fiber: 3.5, omega3: 125, pot: 410, mag: 48, iron: 2.3, zinc: 2.0, b12: 0.9 },
+          { id: 1796570876272, name: 'Coke, Chicken Popcorn, Chicken Shawarma (+Tadka/Ghee)', kcal: 1075, protein: 60, carbs: 75, fat: 57, fiber: 3, omega3: 90, pot: 520, mag: 55, iron: 2.2, zinc: 2.4, b12: 0.7 }
         ],
         '2026-12-07': [
-          { id: 1796622298792, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, omega3: 20 },
-          { id: 1796622328816, name: 'Banana, Peanut Butter Bread & Black Coffee (+Tadka/Ghee)', kcal: 545, protein: 11, carbs: 62, fat: 29, omega3: 45 },
-          { id: 1796629463625, name: 'Chapati, boiled eggs, chana aloo curry, dal, and salad (+Tadka/Ghee)', kcal: 785, protein: 38, carbs: 65, fat: 40, omega3: 110 },
-          { id: 1796644451206, name: 'Whole Wheat Bread with Cheese and Coffee (+Tadka/Ghee)', kcal: 500, protein: 15, carbs: 44, fat: 30, omega3: 25 },
-          { id: 1796657725899, name: 'Paneer curry with roti, chopped onions and dal', kcal: 650, protein: 30, carbs: 65, fat: 32, omega3: 55 }
+          { id: 1796622298792, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1796622328816, name: 'Banana, Peanut Butter Bread & Black Coffee (+Tadka/Ghee)', kcal: 545, protein: 11, carbs: 62, fat: 29, fiber: 6.5, omega3: 45, pot: 660, mag: 82, iron: 1.6, zinc: 1.1, b12: 0 },
+          { id: 1796629463625, name: 'Chapati, boiled eggs, chana aloo curry, dal, and salad (+Tadka/Ghee)', kcal: 785, protein: 38, carbs: 65, fat: 40, fiber: 10, omega3: 110, pot: 780, mag: 95, iron: 4.1, zinc: 2.4, b12: 1.2 },
+          { id: 1796644451206, name: 'Whole Wheat Bread with Cheese and Coffee (+Tadka/Ghee)', kcal: 500, protein: 15, carbs: 44, fat: 30, fiber: 3.5, omega3: 25, pot: 220, mag: 35, iron: 1.4, zinc: 1.5, b12: 0.6 },
+          { id: 1796657725899, name: 'Paneer curry with roti, chopped onions and dal', kcal: 650, protein: 30, carbs: 65, fat: 32, fiber: 8, omega3: 55, pot: 540, mag: 72, iron: 2.6, zinc: 2.9, b12: 0.8 }
         ],
         '2026-12-08': [
-          { id: 1796705778953, name: 'Black coffee and banana', kcal: 110, protein: 1, carbs: 27, fat: 0, omega3: 30 },
-          { id: 1796705802916, name: 'Whey Protein & Egg Sandwich', kcal: 545, protein: 56, carbs: 32, fat: 21, omega3: 200 },
-          { id: 1796717615896, name: 'Rice Moong Dal Sabji', kcal: 520, protein: 16, carbs: 78, fat: 16, omega3: 35 },
-          { id: 1796742035625, name: 'Puliogare with sambar and onion pickle', kcal: 530, protein: 14, carbs: 76, fat: 19, omega3: 25 }
+          { id: 1796705778953, name: 'Black coffee and banana', kcal: 110, protein: 1, carbs: 27, fat: 0, fiber: 3.1, omega3: 30, pot: 470, mag: 38, iron: 0.3, zinc: 0.2, b12: 0 },
+          { id: 1796705802916, name: 'Whey Protein & Egg Sandwich', kcal: 545, protein: 56, carbs: 32, fat: 21, fiber: 3.5, omega3: 200, pot: 490, mag: 62, iron: 4.5, zinc: 3.1, b12: 3.6 },
+          { id: 1796717615896, name: 'Rice Moong Dal Sabji', kcal: 520, protein: 16, carbs: 78, fat: 16, fiber: 8, omega3: 35, pot: 580, mag: 78, iron: 2.8, zinc: 1.4, b12: 0 },
+          { id: 1796742035625, name: 'Puliogare with sambar and onion pickle', kcal: 530, protein: 14, carbs: 76, fat: 19, fiber: 6, omega3: 25, pot: 440, mag: 58, iron: 2.2, zinc: 1.1, b12: 0 }
         ],
         '2026-12-09': [
-          { id: 1796814991238, name: 'Coco flavored milk', kcal: 220, protein: 8, carbs: 28, fat: 9, omega3: 10 },
-          { id: 1796819657129, name: 'California Burrito Mini Chicken Bowl', kcal: 520, protein: 38, carbs: 58, fat: 16, omega3: 85 },
-          { id: 1796819665757, name: 'Boiled Eggs and Whey Protein', kcal: 315, protein: 41, carbs: 3, fat: 15, omega3: 155 },
-          { id: 1796819672953, name: 'Small Cappuccino', kcal: 120, protein: 6, carbs: 10, fat: 6, omega3: 10 },
-          { id: 1796834322191, name: 'Paneer Paratha (Partial) (+Tadka/Ghee)', kcal: 495, protein: 14, carbs: 42, fat: 30, omega3: 35 }
+          { id: 1796814991238, name: 'Coco flavored milk', kcal: 220, protein: 8, carbs: 28, fat: 9, fiber: 1, omega3: 10, pot: 310, mag: 30, iron: 0.5, zinc: 0.8, b12: 0.8 },
+          { id: 1796819657129, name: 'California Burrito Mini Chicken Bowl', kcal: 520, protein: 38, carbs: 58, fat: 16, fiber: 7, omega3: 85, pot: 560, mag: 68, iron: 2.4, zinc: 2.1, b12: 0.5 },
+          { id: 1796819665757, name: 'Boiled Eggs and Whey Protein', kcal: 315, protein: 41, carbs: 3, fat: 15, fiber: 0.5, omega3: 155, pot: 367, mag: 43, iron: 3.1, zinc: 2.3, b12: 3.0 },
+          { id: 1796819672953, name: 'Small Cappuccino', kcal: 120, protein: 6, carbs: 10, fat: 6, fiber: 0, omega3: 10, pot: 180, mag: 15, iron: 0, zinc: 0.4, b12: 0.5 },
+          { id: 1796834322191, name: 'Paneer Paratha (Partial) (+Tadka/Ghee)', kcal: 495, protein: 14, carbs: 42, fat: 30, fiber: 4, omega3: 35, pot: 220, mag: 38, iron: 1.4, zinc: 1.8, b12: 0.5 }
         ],
         '2026-12-10': [
-          { id: 1796881918727, name: 'Black Coffee', kcal: 5, protein: 0, carbs: 1, fat: 0, omega3: 0 },
-          { id: 1796882620181, name: 'Cheese Whole Wheat Sandwich with Whey Protein', kcal: 445, protein: 40, carbs: 36, fat: 16, omega3: 35 },
-          { id: 1796890666869, name: 'Roti, Dal, Boiled Eggs, Bhindi Fry, Cucumber, and Onion', kcal: 610, protein: 37, carbs: 62, fat: 23, omega3: 115 },
-          { id: 1796899447021, name: 'Too Yumm Baked Chips', kcal: 150, protein: 2, carbs: 20, fat: 7, omega3: 10 },
-          { id: 1796899453833, name: 'Ragi Chips Masala', kcal: 380, protein: 6, carbs: 48, fat: 19, omega3: 15 }
+          { id: 1796881918727, name: 'Black Coffee', kcal: 5, protein: 0, carbs: 1, fat: 0, fiber: 0, omega3: 0, pot: 50, mag: 5, iron: 0, zinc: 0, b12: 0 },
+          { id: 1796882620181, name: 'Cheese Whole Wheat Sandwich with Whey Protein', kcal: 445, protein: 40, carbs: 36, fat: 16, fiber: 4, omega3: 35, pot: 280, mag: 48, iron: 1.6, zinc: 1.8, b12: 1.6 },
+          { id: 1796890666869, name: 'Roti, Dal, Boiled Eggs, Bhindi Fry, Cucumber, and Onion', kcal: 610, protein: 37, carbs: 62, fat: 23, fiber: 11, omega3: 115, pot: 790, mag: 96, iron: 4.0, zinc: 2.5, b12: 1.2 },
+          { id: 1796899447021, name: 'Too Yumm Baked Chips', kcal: 150, protein: 2, carbs: 20, fat: 7, fiber: 1.5, omega3: 10, pot: 140, mag: 15, iron: 0.4, zinc: 0.2, b12: 0 },
+          { id: 1796899453833, name: 'Ragi Chips Masala', kcal: 380, protein: 6, carbs: 48, fat: 19, fiber: 4.5, omega3: 15, pot: 240, mag: 42, iron: 1.8, zinc: 0.7, b12: 0 }
         ],
         '2026-12-11': [
-          { id: 1796967665708, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, omega3: 20 },
-          { id: 1796967686446, name: 'Maggi with Amul Cheese', kcal: 480, protein: 11, carbs: 56, fat: 24, omega3: 20 },
-          { id: 1796976178866, name: 'Egg curry, dal, boiled eggs, roti, cucumber, and onion', kcal: 620, protein: 32, carbs: 58, fat: 28, omega3: 145 },
-          { id: 1796987357245, name: 'Almonds and Cashews', kcal: 160, protein: 5, carbs: 6, fat: 14, omega3: 25 },
-          { id: 1797000981570, name: 'Rice with dal, chicken lollipops, fried eggs, and salad', kcal: 950, protein: 62, carbs: 85, fat: 42, omega3: 165 }
+          { id: 1796967665708, name: 'Nakpro Whey Protein (1 scoop)', kcal: 120, protein: 24, carbs: 3, fat: 2, fiber: 0.5, omega3: 20, pot: 160, mag: 25, iron: 0.4, zinc: 0.5, b12: 1.2 },
+          { id: 1796967686446, name: 'Maggi with Amul Cheese', kcal: 480, protein: 11, carbs: 56, fat: 24, fiber: 2, omega3: 20, pot: 150, mag: 24, iron: 1.2, zinc: 1.1, b12: 0.4 },
+          { id: 1796976178866, name: 'Egg curry, dal, boiled eggs, roti, cucumber, and onion', kcal: 620, protein: 32, carbs: 58, fat: 28, fiber: 9, omega3: 145, pot: 680, mag: 84, iron: 3.9, zinc: 2.4, b12: 1.8 },
+          { id: 1796987357245, name: 'Almonds and Cashews', kcal: 160, protein: 5, carbs: 6, fat: 14, fiber: 2.5, omega3: 25, pot: 210, mag: 78, iron: 1.2, zinc: 1.1, b12: 0 },
+          { id: 1797000981570, name: 'Rice with dal, chicken lollipops, fried eggs, and salad', kcal: 950, protein: 62, carbs: 85, fat: 42, fiber: 6, omega3: 165, pot: 690, mag: 78, iron: 3.4, zinc: 2.9, b12: 1.4 }
         ],
         '2026-12-12': [
-          { id: 1797065230813, name: 'Boiled eggs, kala chana curry, chapati, and salad', kcal: 495, protein: 33, carbs: 52, fat: 17, omega3: 105 },
-          { id: 1797065913533, name: '2 Egg Dosa (+Tadka/Ghee)', kcal: 555, protein: 16, carbs: 42, fat: 35, omega3: 95 },
-          { id: 1797065921417, name: 'Coffee (with milk and sugar)', kcal: 60, protein: 2, carbs: 9, fat: 2, omega3: 5 }
+          { id: 1797065230813, name: 'Boiled eggs, kala chana curry, chapati, and salad', kcal: 495, protein: 33, carbs: 52, fat: 17, fiber: 9.5, omega3: 105, pot: 640, mag: 88, iron: 4.2, zinc: 2.4, b12: 1.2 },
+          { id: 1797065913533, name: '2 Egg Dosa (+Tadka/Ghee)', kcal: 555, protein: 16, carbs: 42, fat: 35, fiber: 3.0, omega3: 95, pot: 280, mag: 36, iron: 2.4, zinc: 1.5, b12: 1.2 },
+          { id: 1797065921417, name: 'Coffee (with milk and sugar)', kcal: 60, protein: 2, carbs: 9, fat: 2, fiber: 0, omega3: 5, pot: 110, mag: 10, iron: 0, zinc: 0.2, b12: 0.2 }
         ]
       },
       diaryLog: [
@@ -1389,14 +1347,12 @@
     }
     function saveCloudCfg(cfg) { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); }
 
-    /* CLOUD-MASTER MERGE: Newer timestamp wins cleanly without overwriting previous weeks */
     function mergeCloudAuthoritative(localObj, cloudObj) {
       if (!cloudObj || typeof cloudObj !== 'object' || Object.keys(cloudObj).length === 0) return localObj;
       const cloudNewer = (cloudObj.updatedAt || 0) > (localObj.updatedAt || 0);
       const primary = cloudNewer ? cloudObj : localObj;
       const secondary = cloudNewer ? localObj : cloudObj;
 
-      // Union historical logs by date/id so past weeks are never lost
       const wMap = {};
       [...(secondary.weightsLog || []), ...(primary.weightsLog || [])].forEach(w => { if (w && w.date) wMap[w.date] = w; });
       const weightsLog = Object.values(wMap).sort((a, b) => a.date.localeCompare(b.date));
@@ -1412,19 +1368,12 @@
       [...(secondary.workoutArchiveLog || []), ...(primary.workoutArchiveLog || [])].forEach(a => { if (a && a.id) aMap[a.id] = a; });
       const workoutArchiveLog = Object.values(aMap).sort((a, b) => b.id - a.id);
 
-      // Active lifts come strictly from the newer device (so "Start New Week" resets stick across devices!)
       const lifts = JSON.parse(JSON.stringify(primary.lifts || secondary.lifts || {}));
 
       return {
-        ...secondary,
-        ...primary,
-        apiKey: primary.apiKey || secondary.apiKey || '',
-        weightsLog,
-        stepsByDate,
-        mealsByDate,
-        diaryLog,
-        workoutArchiveLog,
-        lifts
+        ...secondary, ...primary,
+        apiKey: localObj.apiKey || primary.apiKey || secondary.apiKey || '',
+        weightsLog, stepsByDate, mealsByDate, diaryLog, workoutArchiveLog, lifts
       };
     }
 
@@ -1437,9 +1386,7 @@
           return freshSeed;
         }
         return JSON.parse(raw);
-      } catch (e) {
-        return JSON.parse(JSON.stringify(SEED_STATE));
-      }
+      } catch (e) { return JSON.parse(JSON.stringify(SEED_STATE)); }
     }
 
     let state = loadState();
@@ -1454,7 +1401,6 @@
       if (!skipCloud) scheduleCloudPush();
     }
 
-    /* START FRESH WEEK (Wipes active reps/notes/checkmarks for a blank week, preserves all historical logs) */
     function startFreshWeek() {
       if (!confirm('Start a brand-new week from scratch?\n\n• Clears all active reps, set notes & checkmarks\n• Keeps your working weights & all previous weeks safely saved in Journey Diary and Graphs')) return;
       Object.values(state.lifts || {}).forEach(lift => {
@@ -1467,12 +1413,10 @@
       state.checksByDate[todayKey()] = {};
       const splitDays = Object.keys(SPLITS[state.activeSplit || '3day'].days);
       state.activeDay = splitDays[0];
-      saveState();
-      renderSplitAndDay();
+      saveState(); renderSplitAndDay();
       alert('Fresh week ready! All active boxes are cleared and synced.');
     }
 
-    /* 2-WAY CLOUD-MASTER GITHUB GIST SYNC */
     function scheduleCloudPush() {
       const cfg = getCloudCfg();
       if (!cfg.gistId || !cfg.gistToken) return;
@@ -1500,7 +1444,11 @@
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            files: { 'progressive_lift_sync.json': { content: JSON.stringify(state, null, 2) } }
+            files: {
+              'progressive_lift_sync.json': {
+                content: JSON.stringify({ ...state, apiKey: '' }, null, 2)
+              }
+            }
           })
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1535,17 +1483,12 @@
             pulledNewer = (remote.updatedAt || 0) > (state.updatedAt || 0);
             state = mergeCloudAuthoritative(state, remote);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            updateSummaryBar();
-            renderMilestones();
-            renderSplitAndDay();
-            renderMeals();
-            renderRecomp();
-            renderJourneyTimeline();
+            updateSummaryBar(); renderMilestones(); renderSplitAndDay(); renderMeals(); renderRecomp(); renderJourneyTimeline();
           }
         }
         if (!pulledNewer) {
           await pushToGist();
-          if (diag) diag.textContent = `Pushed master state to cloud at ${new Date().toLocaleTimeString()}!`;
+          if (diag) diag.textContent = `Pushed scrubbed state (no API key) to cloud at ${new Date().toLocaleTimeString()}!`;
         } else {
           setCloudPill('☁️ SYNCED', true);
           if (diag) diag.textContent = `Pulled latest cloud updates at ${new Date().toLocaleTimeString()}!`;
@@ -1556,7 +1499,6 @@
       }
     }
 
-    /* GAMIFIED MILESTONES */
     function renderMilestones() {
       const loggedDates = new Set([
         ...Object.keys(state.mealsByDate || {}).filter(d => (state.mealsByDate[d] || []).length > 0),
@@ -1565,12 +1507,10 @@
         ...Object.keys(state.stepsByDate || {}).filter(d => Number(state.stepsByDate[d]) > 0)
       ]);
       const activeDaysCount = loggedDates.size;
-
       const sortedW = [...(state.weightsLog || [])].sort((a, b) => a.date.localeCompare(b.date));
       const startKg = sortedW[0]?.kg ?? 88.7;
       const curKg = sortedW[sortedW.length - 1]?.kg ?? 86.9;
       const lostKg = Math.max(0, Math.round((startKg - curKg) * 10) / 10);
-
       const maxSteps = Math.max(0, ...Object.values(state.stepsByDate || {}).map(Number));
       const totalWorkouts = (state.workoutArchiveLog || []).length;
 
@@ -1651,15 +1591,10 @@
       state.activeSplit = splitId;
       const daysObj = SPLITS[splitId].days;
       state.activeDay = Object.keys(daysObj)[0];
-      saveState();
-      renderSplitAndDay();
+      saveState(); renderSplitAndDay();
     }
 
-    function switchDay(dayKey) {
-      state.activeDay = dayKey;
-      saveState(true);
-      renderSplitAndDay();
-    }
+    function switchDay(dayKey) { state.activeDay = dayKey; saveState(true); renderSplitAndDay(); }
 
     function updateReadiness() {
       state.readiness = {
@@ -1667,13 +1602,10 @@
         energy: document.getElementById('selEnergy').value,
         focus: document.getElementById('selGoalFocus').value
       };
-      saveState();
-      renderSplitAndDay();
+      saveState(); renderSplitAndDay();
     }
 
-    function openAiPlanQuestions() {
-      document.getElementById('aiQuestionsDrawer').classList.remove('hidden');
-    }
+    function openAiPlanQuestions() { document.getElementById('aiQuestionsDrawer').classList.remove('hidden'); }
 
     async function generateCustomSplitAdvice() {
       const replyEl = document.getElementById('aiSplitReply');
@@ -1933,7 +1865,6 @@ Give a crisp, practical plan for next week:
       alert('Workout summary copied!');
     }
 
-    /* FOOD LOGGER */
     function initFoodDb() {
       const optionsHtml = FOOD_DB.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
       document.getElementById('foodDbSelect').innerHTML = optionsHtml;
@@ -1960,24 +1891,21 @@ Give a crisp, practical plan for next week:
     }
 
     function computeDbItemMacros(item, qty, weighedState = 'raw') {
-      if (item.perUnit) {
-        return {
-          kcal: Math.round(item.perUnit.kcal * qty),
-          protein: Math.round(item.perUnit.p * qty * 10) / 10,
-          carbs: Math.round(item.perUnit.c * qty * 10) / 10,
-          fat: Math.round(item.perUnit.f * qty * 10) / 10,
-          omega3: Math.round((item.perUnit.omega3 || 0) * qty),
-          micros: item.micros
-        };
-      }
-      const rawEquivalentGrams = weighedState === 'cooked' ? (qty * (item.cookFactor || 1)) : qty;
-      const mult = rawEquivalentGrams / 100;
+      const src = item.perUnit ? item.perUnit : item.rawPer100;
+      const mult = item.perUnit ? qty : ((weighedState === 'cooked' ? qty * (item.cookFactor || 1) : qty) / 100);
       return {
-        kcal: Math.round(item.rawPer100.kcal * mult),
-        protein: Math.round(item.rawPer100.p * mult * 10) / 10,
-        carbs: Math.round(item.rawPer100.c * mult * 10) / 10,
-        fat: Math.round(item.rawPer100.f * mult * 10) / 10,
-        omega3: Math.round((item.rawPer100.omega3 || 0) * mult),
+        kcal: Math.round(src.kcal * mult),
+        protein: Math.round(src.p * mult * 10) / 10,
+        carbs: Math.round(src.c * mult * 10) / 10,
+        fat: Math.round(src.f * mult * 10) / 10,
+        fiber: Math.round((src.fiber || 0) * mult * 10) / 10,
+        omega3: Math.round((src.omega3 || 0) * mult),
+        pot: Math.round((src.pot || 0) * mult),
+        mag: Math.round((src.mag || 0) * mult),
+        iron: Math.round((src.iron || 0) * mult * 10) / 10,
+        zinc: Math.round((src.zinc || 0) * mult * 10) / 10,
+        b12: Math.round((src.b12 || 0) * mult * 10) / 10,
+        vitd: Math.round((src.vitd || 0) * mult),
         micros: item.micros
       };
     }
@@ -1987,8 +1915,8 @@ Give a crisp, practical plan for next week:
       const weighedState = document.getElementById('foodStateSelect').value;
       const qty = Math.max(0, parseFloat(document.getElementById('foodQtyInput').value) || 0);
       const m = computeDbItemMacros(item, qty, weighedState);
-      document.getElementById('foodCalcSummary').textContent = `${m.kcal} kcal • ${m.protein}g P • ${m.carbs}g C • ${m.fat}g F`;
-      document.getElementById('foodMicroSummary').textContent = `Omega-3: ${m.omega3} mg • Micros: ${m.micros}`;
+      document.getElementById('foodCalcSummary').textContent = `${m.kcal} kcal • ${m.protein}g P • ${m.carbs}g C • ${m.fat}g F • ${m.fiber}g Fiber`;
+      document.getElementById('foodMicroSummary').textContent = `Ω3: ${m.omega3}mg • K: ${m.pot}mg • Mg: ${m.mag}mg • Fe: ${m.iron}mg • Zn: ${m.zinc}mg • B12: ${m.b12}mcg`;
     }
 
     function logCalculatedFood() {
@@ -1998,7 +1926,7 @@ Give a crisp, practical plan for next week:
       if (qty <= 0) return;
       const m = computeDbItemMacros(item, qty, weighedState);
       const stateTag = item.perUnit ? '' : ` [${weighedState}]`;
-      quickAddMeal(`${item.name} (${qty}${item.unit === 'g' ? 'g' : ' ' + item.unit})${stateTag}`, m.kcal, Math.round(m.protein), Math.round(m.carbs), Math.round(m.fat), m.omega3, m.micros);
+      quickAddMeal(`${item.name} (${qty}${item.unit === 'g' ? 'g' : ' ' + item.unit})${stateTag}`, m);
     }
 
     function addHomemadeIngredient() {
@@ -2016,24 +1944,27 @@ Give a crisp, practical plan for next week:
       const el = document.getElementById('hmIngredientsList');
       if (!homemadeBasket.length) { el.innerHTML = ''; return; }
       const tot = homemadeBasket.reduce((acc, it) => ({
-        kcal: acc.kcal + it.kcal, p: acc.p + it.protein, c: acc.c + it.carbs, f: acc.f + it.fat, om: acc.om + it.omega3
-      }), { kcal: 0, p: 0, c: 0, f: 0, om: 0 });
+        kcal: acc.kcal + it.kcal, p: acc.p + it.protein, c: acc.c + it.carbs, f: acc.f + it.fat,
+        fiber: acc.fiber + it.fiber, om: acc.om + it.omega3, pot: acc.pot + it.pot, mag: acc.mag + it.mag
+      }), { kcal: 0, p: 0, c: 0, f: 0, fiber: 0, om: 0, pot: 0, mag: 0 });
       el.innerHTML = homemadeBasket.map((it, i) => `
         <div style="display:flex; justify-content:space-between; font-size:11.5px; background:var(--bg); padding:5px 8px; border-radius:7px; margin-bottom:4px;">
-          <span>${it.label} (${it.kcal} kcal, ${it.protein}g P, ${it.omega3}mg Ω3)</span>
+          <span>${it.label} (${it.kcal} kcal, ${it.protein}g P, ${it.fiber}g Fiber, ${it.omega3}mg Ω3)</span>
           <button type="button" onclick="removeHomemadeIngredient(${i})" style="background:none; border:none; color:#fca5a5; cursor:pointer;">✕</button>
         </div>
-      `).join('') + `<div style="font-size:12px; font-weight:800; color:var(--accent); margin-top:4px;">Total Homemade: ${Math.round(tot.kcal)} kcal • ${Math.round(tot.p)}g P • ${Math.round(tot.c)}g C • ${Math.round(tot.f)}g F • ${Math.round(tot.om)}mg Omega-3</div>`;
+      `).join('') + `<div style="font-size:12px; font-weight:800; color:var(--accent); margin-top:4px;">Total Homemade: ${Math.round(tot.kcal)} kcal • ${Math.round(tot.p)}g P • ${Math.round(tot.c)}g C • ${Math.round(tot.f)}g F • ${Math.round(tot.fiber)}g Fiber • ${Math.round(tot.om)}mg Ω3 • ${Math.round(tot.pot)}mg K</div>`;
     }
 
     function logHomemadeRecipe() {
       if (!homemadeBasket.length) return;
       const tot = homemadeBasket.reduce((acc, it) => ({
-        kcal: acc.kcal + it.kcal, p: acc.p + it.protein, c: acc.c + it.carbs, f: acc.f + it.fat, om: acc.om + it.omega3
-      }), { kcal: 0, p: 0, c: 0, f: 0, om: 0 });
+        kcal: acc.kcal + it.kcal, protein: acc.protein + it.protein, carbs: acc.carbs + it.carbs, fat: acc.fat + it.fat,
+        fiber: acc.fiber + it.fiber, omega3: acc.omega3 + it.omega3, pot: acc.pot + it.pot, mag: acc.mag + it.mag,
+        iron: acc.iron + it.iron, zinc: acc.zinc + it.zinc, b12: acc.b12 + it.b12, vitd: acc.vitd + it.vitd
+      }), { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, omega3: 0, pot: 0, mag: 0, iron: 0, zinc: 0, b12: 0, vitd: 0 });
       const customTitle = document.getElementById('hmMealTitle').value.trim();
       const label = customTitle || `Homemade: ${homemadeBasket.map(b => b.label).join(' + ')}`;
-      quickAddMeal(label, Math.round(tot.kcal), Math.round(tot.p), Math.round(tot.c), Math.round(tot.f), Math.round(tot.om), 'Homemade Raw-Weighed');
+      quickAddMeal(label, { ...tot, micros: 'Homemade Raw-Weighed' });
       homemadeBasket = []; document.getElementById('hmMealTitle').value = ''; renderHomemadeBasket();
     }
 
@@ -2044,29 +1975,53 @@ Give a crisp, practical plan for next week:
       document.getElementById('revProt').value = Math.round(parsed.protein || 0);
       document.getElementById('revCarbs').value = Math.round(parsed.carbs || 0);
       document.getElementById('revFat').value = Math.round((parsed.fat || 0) + bonus / 9);
+      document.getElementById('revFiber').value = Math.round((parsed.fiber || 2) * 10) / 10;
       document.getElementById('revOmega').value = Math.round(parsed.omega3 || 40);
-      document.getElementById('revMicros').value = parsed.micros || 'Vitamins & Minerals';
+      document.getElementById('revPot').value = Math.round(parsed.pot || 250);
+      document.getElementById('revMag').value = Math.round(parsed.mag || 35);
+      document.getElementById('revIron').value = Math.round((parsed.iron || 1.5) * 10) / 10;
+      document.getElementById('revZinc').value = Math.round((parsed.zinc || 1.2) * 10) / 10;
+      document.getElementById('revB12').value = Math.round((parsed.b12 || 0.4) * 10) / 10;
+      document.getElementById('revVitD').value = Math.round(parsed.vitd || 0);
+      document.getElementById('revMicros').value = parsed.micros || 'Vitamins & Electrolytes';
       document.getElementById('photoReviewDrawer').classList.remove('hidden');
     }
 
     function confirmReviewedMeal() {
       const name = document.getElementById('revName').value.trim() || 'Logged Meal';
-      const kcal = Number(document.getElementById('revKcal').value) || 0;
-      const prot = Number(document.getElementById('revProt').value) || 0;
-      const carbs = Number(document.getElementById('revCarbs').value) || 0;
-      const fat = Number(document.getElementById('revFat').value) || 0;
-      const omega3 = Number(document.getElementById('revOmega').value) || 0;
-      const micros = document.getElementById('revMicros').value.trim();
-      quickAddMeal(name, kcal, prot, carbs, fat, omega3, micros);
+      quickAddMeal(name, {
+        kcal: Number(document.getElementById('revKcal').value) || 0,
+        protein: Number(document.getElementById('revProt').value) || 0,
+        carbs: Number(document.getElementById('revCarbs').value) || 0,
+        fat: Number(document.getElementById('revFat').value) || 0,
+        fiber: Number(document.getElementById('revFiber').value) || 0,
+        omega3: Number(document.getElementById('revOmega').value) || 0,
+        pot: Number(document.getElementById('revPot').value) || 0,
+        mag: Number(document.getElementById('revMag').value) || 0,
+        iron: Number(document.getElementById('revIron').value) || 0,
+        zinc: Number(document.getElementById('revZinc').value) || 0,
+        b12: Number(document.getElementById('revB12').value) || 0,
+        vitd: Number(document.getElementById('revVitD').value) || 0,
+        micros: document.getElementById('revMicros').value.trim()
+      });
       document.getElementById('photoReviewDrawer').classList.add('hidden');
       document.getElementById('mealPrompt').value = '';
-      showFoodStatus(`Saved: ${name} (${kcal} kcal, ${prot}g P, ${carbs}g C, ${fat}g F, ${omega3}mg Omega-3).`);
+      showFoodStatus(`Saved: ${name}`);
     }
 
-    function quickAddMeal(name, kcal, protein, carbs, fat, omega3 = 0, micros = '') {
+    function quickAddMeal(name, m) {
       const key = todayKey();
       if (!state.mealsByDate[key]) state.mealsByDate[key] = [];
-      state.mealsByDate[key].push({ id: Date.now(), name, kcal, protein, carbs, fat, omega3, micros });
+      state.mealsByDate[key].push({
+        id: Date.now(), name,
+        kcal: Math.round(m.kcal || 0), protein: Math.round((m.protein || 0) * 10) / 10,
+        carbs: Math.round((m.carbs || 0) * 10) / 10, fat: Math.round((m.fat || 0) * 10) / 10,
+        fiber: Math.round((m.fiber || 0) * 10) / 10, omega3: Math.round(m.omega3 || 0),
+        pot: Math.round(m.pot || 0), mag: Math.round(m.mag || 0),
+        iron: Math.round((m.iron || 0) * 10) / 10, zinc: Math.round((m.zinc || 0) * 10) / 10,
+        b12: Math.round((m.b12 || 0) * 10) / 10, vitd: Math.round(m.vitd || 0),
+        micros: m.micros || ''
+      });
       saveState(); renderMeals();
     }
 
@@ -2078,6 +2033,18 @@ Give a crisp, practical plan for next week:
 
     function clearTodayMeals() { state.mealsByDate[todayKey()] = []; saveState(); renderMeals(); }
 
+    function renderCell(lbl, valStr, subStr, pct, color = 'var(--accent)') {
+      const clamped = Math.min(100, Math.max(0, Math.round(pct)));
+      return `
+        <div class="mb-cell">
+          <div class="mb-lbl">${lbl}</div>
+          <div class="mb-val" style="color:${color};">${valStr}</div>
+          <div class="mb-sub">${subStr}</div>
+          <div class="mb-track"><div class="mb-fill" style="width:${clamped}%; background:${color};"></div></div>
+        </div>
+      `;
+    }
+
     function renderMeals() {
       const today = todayKey();
       document.getElementById('mealsListTitle').textContent = `Today's Logged Meals (${shortDateLabel(today)})`;
@@ -2085,15 +2052,28 @@ Give a crisp, practical plan for next week:
 
       const tot = meals.reduce((a, m) => ({
         kcal: a.kcal + Number(m.kcal || 0), p: a.p + Number(m.protein || 0),
-        c: a.c + Number(m.carbs || 0), f: a.f + Number(m.fat || 0), om: a.om + Number(m.omega3 || 0)
-      }), { kcal: 0, p: 0, c: 0, f: 0, om: 0 });
+        c: a.c + Number(m.carbs || 0), f: a.f + Number(m.fat || 0),
+        fiber: a.fiber + Number(m.fiber || 0), om: a.om + Number(m.omega3 || 0),
+        pot: a.pot + Number(m.pot || 0), mag: a.mag + Number(m.mag || 0),
+        iron: a.iron + Number(m.iron || 0), zinc: a.zinc + Number(m.zinc || 0),
+        b12: a.b12 + Number(m.b12 || 0)
+      }), { kcal: 0, p: 0, c: 0, f: 0, fiber: 0, om: 0, pot: 0, mag: 0, iron: 0, zinc: 0, b12: 0 });
 
-      document.getElementById('dailyMacroStrip').innerHTML = `
-        <div class="mb-cell"><div class="mb-lbl">Protein</div><div class="mb-val" style="color:var(--green);">${Math.round(tot.p)}g</div><div class="mb-sub">Floor: ${state.targets.protein}g</div></div>
-        <div class="mb-cell"><div class="mb-lbl">Carbs</div><div class="mb-val">${Math.round(tot.c)}g</div><div class="mb-sub">Fuel for lifts</div></div>
-        <div class="mb-cell"><div class="mb-lbl">Fats</div><div class="mb-val">${Math.round(tot.f)}g</div><div class="mb-sub">Hormone floor: 55g</div></div>
-        <div class="mb-cell"><div class="mb-lbl">Omega-3</div><div class="mb-val" style="color:var(--blue);">${Math.round(tot.om)} mg</div><div class="mb-sub">Target: 1,000+ mg</div></div>
-      `;
+      document.getElementById('dailyMacroStrip').innerHTML = [
+        renderCell('Protein', `${Math.round(tot.p)}g`, `Target: ${state.targets.protein}g`, (tot.p / state.targets.protein) * 100, 'var(--green)'),
+        renderCell('Carbs', `${Math.round(tot.c)}g`, `Lift Fuel`, (tot.c / 240) * 100, 'var(--text)'),
+        renderCell('Fats', `${Math.round(tot.f)}g`, `Floor: 55g`, (tot.f / 65) * 100, 'var(--text)'),
+        renderCell('Fiber', `${Math.round(tot.fiber)}g`, `Target: 32g`, (tot.fiber / 32) * 100, 'var(--accent)'),
+        renderCell('Omega-3', `${Math.round(tot.om)} mg`, `Target: 1,000mg`, (tot.om / 1000) * 100, 'var(--blue)')
+      ].join('');
+
+      document.getElementById('dailyMicroStrip').innerHTML = [
+        renderCell('Potassium', `${Math.round(tot.pot)} mg`, `Target: 3,500mg`, (tot.pot / 3500) * 100, 'var(--blue)'),
+        renderCell('Magnesium', `${Math.round(tot.mag)} mg`, `Target: 420mg`, (tot.mag / 420) * 100, 'var(--blue)'),
+        renderCell('Iron', `${tot.iron.toFixed(1)} mg`, `Target: 17mg`, (tot.iron / 17) * 100, 'var(--amber)'),
+        renderCell('Zinc', `${tot.zinc.toFixed(1)} mg`, `Target: 11mg`, (tot.zinc / 11) * 100, 'var(--green)'),
+        renderCell('Vit B12', `${tot.b12.toFixed(1)} mcg`, `Target: 2.4mcg`, (tot.b12 / 2.4) * 100, 'var(--green)')
+      ].join('');
 
       const list = document.getElementById('mealsList');
       if (!meals.length) {
@@ -2104,12 +2084,30 @@ Give a crisp, practical plan for next week:
         <div class="meal-item">
           <div>
             <div style="font-weight:700;">${m.name}</div>
-            <div style="font-size:11px; color:var(--muted);">${m.kcal} kcal • ${m.protein}g P • ${m.carbs}g C • ${m.fat}g F • <span style="color:var(--blue);">${m.omega3 || 0}mg Ω3</span></div>
-            ${m.micros ? `<div style="font-size:10.5px; color:var(--accent);">${m.micros}</div>` : ''}
+            <div style="font-size:11px; color:var(--muted);">${m.kcal} kcal • ${m.protein}g P • ${m.carbs}g C • ${m.fat}g F • ${m.fiber || 0}g Fiber</div>
+            <div style="font-size:10.5px; color:var(--blue);">Ω3: ${m.omega3 || 0}mg • K: ${m.pot || 0}mg • Mg: ${m.mag || 0}mg • Fe: ${m.iron || 0}mg • Zn: ${m.zinc || 0}mg • B12: ${m.b12 || 0}mcg</div>
           </div>
           <button class="btn btn-danger" style="padding:4px 8px;" onclick="removeMeal(${m.id})">✕</button>
         </div>
       `).join('');
+    }
+
+    async function auditDailyEssentials() {
+      const out = document.getElementById('essentialsAiOutput');
+      const meals = state.mealsByDate[todayKey()] || [];
+      if (!meals.length) {
+        out.textContent = 'Log at least one meal today first, then tap AI Audit to see which vitamins, minerals, fiber, or electrolytes are missing.';
+        out.classList.add('show'); return;
+      }
+      try {
+        out.textContent = 'Auditing your macros, electrolytes, fiber & micronutrients...';
+        out.classList.add('show');
+        const prompt = `You are Rohit's sports nutritionist (28yo male, 86.9kg -> 82.5kg recomp, lifting + 10k steps in Bengaluru).
+Analyze today's food log: ${JSON.stringify(meals)}.
+Check gaps across Protein (185g), Fiber (32g), Omega-3 (1000mg), Potassium (3500mg), Magnesium (420mg), Iron (17mg), Zinc (11mg), B12 (2.4mcg), and Vitamin D.
+Give 3 crisp, practical Indian food fixes for today (no fluff).`;
+        out.textContent = await callGemini([{ text: prompt }]);
+      } catch (e) { out.textContent = `Audit Error: ${e.message}`; }
     }
 
     function setFatMode(bonus) {
@@ -2144,14 +2142,16 @@ Give a crisp, practical plan for next week:
       return JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1));
     }
 
+    const AI_NUTRIENT_SCHEMA = `{"name":"detailed items","kcal":number,"protein":number,"carbs":number,"fat":number,"fiber":number,"omega3":number,"pot":number,"mag":number,"iron":number,"zinc":number,"b12":number,"vitd":number,"micros":"short summary"}`;
+
     async function analyzeTextMeal() {
       const promptText = document.getElementById('mealPrompt').value.trim();
       if (!promptText) return showFoodStatus('Describe a meal or snap a photo.');
       try {
-        showFoodStatus('Analyzing meal macros & Omega-3...');
-        const raw = await callGemini([{ text: `Estimate macros, Omega-3 (mg), and key micronutrients for this Indian meal: "${promptText}". Return ONLY JSON: {"name":"string","kcal":number,"protein":number,"carbs":number,"fat":number,"omega3":number,"micros":"short list"}` }]);
+        showFoodStatus('Fetching macros, fiber, Omega-3, electrolytes & vitamins...');
+        const raw = await callGemini([{ text: `Estimate full nutrition (macros + fiber + Omega-3 mg + Potassium mg + Magnesium mg + Iron mg + Zinc mg + B12 mcg + Vit D IU) for this Indian meal: "${promptText}". Return ONLY JSON matching: ${AI_NUTRIENT_SCHEMA}` }]);
         openReviewDrawer(extractJson(raw));
-        showFoodStatus('Review & edit the detected numbers below, then tap Confirm & Save.');
+        showFoodStatus('Review & edit the detected essentials below, then tap Confirm & Save.');
       } catch (e) { showFoodStatus(`Error: ${e.message}`); }
     }
 
@@ -2181,19 +2181,18 @@ Give a crisp, practical plan for next week:
       const file = event.target.files?.[0]; event.target.value = '';
       if (!file) return;
       try {
-        showFoodStatus('Analyzing photo with Gemini Vision...');
+        showFoodStatus('Analyzing photo with Gemini Vision for full essentials...');
         const base64 = await compressImageToBase64(file);
         const note = document.getElementById('mealPrompt').value.trim();
         const raw = await callGemini([
-          { text: `Identify all food items in this photo (Indian context). ${note ? 'User note: ' + note : ''} Return ONLY JSON: {"name":"detailed item list","kcal":number,"protein":number,"carbs":number,"fat":number,"omega3":number,"micros":"key vitamins/minerals"}` },
+          { text: `Identify all food items in this photo (Indian context) and estimate macros + fiber + Omega-3 + Potassium + Magnesium + Iron + Zinc + B12 + Vit D. ${note ? 'User note: ' + note : ''} Return ONLY JSON matching: ${AI_NUTRIENT_SCHEMA}` },
           { inlineData: { mimeType: 'image/jpeg', data: base64 } }
         ]);
         openReviewDrawer(extractJson(raw));
-        showFoodStatus('Photo analyzed! Review or edit any missed items below before saving.');
+        showFoodStatus('Photo analyzed! Edit any missed items or values below before saving.');
       } catch (e) { showFoodStatus(`Photo Error: ${e.message}`); }
     }
 
-    /* VOICE DICTATION */
     let activeRecognition = null, activeMicBtnId = null;
     function toggleDictation(targetInputId, btnId, statusId = null, cb = null) {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2217,7 +2216,6 @@ Give a crisp, practical plan for next week:
       rec.start();
     }
 
-    /* IDEAL PLAN, CHARTS & DIARY */
     function initBlueprints() {
       const sel = document.getElementById('blueprintSelect');
       sel.innerHTML = IDEAL_BLUEPRINTS.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
@@ -2235,10 +2233,10 @@ Give a crisp, practical plan for next week:
         <div class="meter-card"><div class="meter-top"><span>Protein</span><span>${curProt}g/${bp.protein}g</span></div><div class="meter-track"><div class="meter-fill" style="width:${Math.min(100, Math.round(curProt / bp.protein * 100))}%; background:var(--green);"></div></div></div>
         <div class="meter-card"><div class="meter-top"><span>Steps</span><span>${curSteps.toLocaleString()}/10k</span></div><div class="meter-track"><div class="meter-fill" style="width:${Math.min(100, Math.round(curSteps / 100))}%; background:var(--blue);"></div></div></div>
       `;
-      document.getElementById('blueprintSlotsList').innerHTML = bp.meals.map((m, i) => `
+      document.getElementById('blueprintSlotsList').innerHTML = bp.meals.map(m => `
         <div class="bp-slot">
-          <div><div style="font-size:10px; font-weight:800; color:var(--accent);">${m.slot}</div><div style="font-weight:700;">${m.item}</div><div style="font-size:11px; color:var(--muted);">${m.kcal} kcal • ${m.p}g P • ${m.omega3}mg Ω3</div></div>
-          <button type="button" class="btn btn-primary" style="padding:6px 10px;" onclick="quickAddMeal('${m.item.replace(/'/g, "\\'")}', ${m.kcal}, ${m.p}, ${m.c}, ${m.f}, ${m.omega3}, '${m.micros}')">+ Log</button>
+          <div><div style="font-size:10px; font-weight:800; color:var(--accent);">${m.slot}</div><div style="font-weight:700;">${m.item}</div><div style="font-size:11px; color:var(--muted);">${m.kcal} kcal • ${m.p}g P • ${m.fiber}g Fiber • ${m.omega3}mg Ω3 • K: ${m.pot}mg</div></div>
+          <button type="button" class="btn btn-primary" style="padding:6px 10px;" onclick='quickAddMeal(${JSON.stringify(m.item)}, ${JSON.stringify(m)})'>+ Log</button>
         </div>
       `).join('');
     }
@@ -2385,7 +2383,7 @@ Give a crisp, practical plan for next week:
     }
     function exportBackup() {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...state, apiKey: '' }, null, 2)], { type: 'application/json' }));
       a.download = `progressive_lift_backup_${todayKey()}.json`; a.click();
     }
     function importBackup(ev) {
@@ -2399,13 +2397,12 @@ Give a crisp, practical plan for next week:
       r.readAsText(f);
     }
 
-    /* BOOT */
     initFoodDb();
     initBlueprints();
     updateSummaryBar();
     renderMilestones();
     renderSplitAndDay();
-    switchMainTab(state.mainTab || 'workout');
+    switchMainTab(state.mainTab || 'nutrition');
     syncWithGist(false);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) syncWithGist(false); });
   </script>
